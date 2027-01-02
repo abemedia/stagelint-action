@@ -1,3 +1,4 @@
+/* istanbul ignore file */
 import { createRequire } from "node:module";
 import { dirname, join } from "node:path";
 import * as os from "os";
@@ -27,12 +28,14 @@ var __getProtoOf = Object.getPrototypeOf;
 var __hasOwnProp = Object.prototype.hasOwnProperty;
 var __commonJSMin = (cb, mod) => () => (mod || (cb((mod = { exports: {} }).exports, mod, mod.exports), cb = null), mod.exports);
 var __copyProps = (to, from, except, desc) => {
-	if (from && typeof from === "object" || typeof from === "function") for (var keys = __getOwnPropNames(from), i = 0, n = keys.length, key; i < n; i++) {
-		key = keys[i];
-		if (!__hasOwnProp.call(to, key) && key !== except) __defProp(to, key, {
-			get: ((k) => from[k]).bind(null, key),
-			enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable
-		});
+	if (from && typeof from === "object" || typeof from === "function") {
+		for (let key of __getOwnPropNames(from)) if (!__hasOwnProp.call(to, key) && key !== except) {
+			desc = __getOwnPropDesc(from, key);
+			__defProp(to, key, {
+				get: desc && desc.get && !desc.configurable ? desc.get : () => from[key],
+				enumerable: !desc || desc.enumerable
+			});
+		}
 	}
 	return to;
 };
@@ -2856,30 +2859,30 @@ var require_llhttp_simd_wasm = /* @__PURE__ */ __commonJSMin(((exports, module) 
 }));
 // node_modules/.pnpm/undici@6.28.1/node_modules/undici/lib/web/fetch/constants.js
 var require_constants$3 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
-	const corsSafeListedMethods = [
+	const corsSafeListedMethods = /** @type {const} */ ([
 		"GET",
 		"HEAD",
 		"POST"
-	];
+	]);
 	const corsSafeListedMethodsSet = new Set(corsSafeListedMethods);
-	const nullBodyStatus = [
+	const nullBodyStatus = /** @type {const} */ ([
 		101,
 		204,
 		205,
 		304
-	];
-	const redirectStatus = [
+	]);
+	const redirectStatus = /** @type {const} */ ([
 		301,
 		302,
 		303,
 		307,
 		308
-	];
+	]);
 	const redirectStatusSet = new Set(redirectStatus);
 	/**
 	* @see https://fetch.spec.whatwg.org/#block-bad-port
 	*/
-	const badPorts = [
+	const badPorts = /** @type {const} */ ([
 		"1",
 		"7",
 		"9",
@@ -2962,12 +2965,12 @@ var require_constants$3 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 		"6679",
 		"6697",
 		"10080"
-	];
+	]);
 	const badPortsSet = new Set(badPorts);
 	/**
 	* @see https://w3c.github.io/webappsec-referrer-policy/#referrer-policies
 	*/
-	const referrerPolicy = [
+	const referrerPolicy = /** @type {const} */ ([
 		"",
 		"no-referrer",
 		"no-referrer-when-downgrade",
@@ -2977,63 +2980,63 @@ var require_constants$3 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 		"origin-when-cross-origin",
 		"strict-origin-when-cross-origin",
 		"unsafe-url"
-	];
+	]);
 	const referrerPolicySet = new Set(referrerPolicy);
-	const requestRedirect = [
+	const requestRedirect = /** @type {const} */ ([
 		"follow",
 		"manual",
 		"error"
-	];
-	const safeMethods = [
+	]);
+	const safeMethods = /** @type {const} */ ([
 		"GET",
 		"HEAD",
 		"OPTIONS",
 		"TRACE"
-	];
+	]);
 	const safeMethodsSet = new Set(safeMethods);
-	const requestMode = [
+	const requestMode = /** @type {const} */ ([
 		"navigate",
 		"same-origin",
 		"no-cors",
 		"cors"
-	];
-	const requestCredentials = [
+	]);
+	const requestCredentials = /** @type {const} */ ([
 		"omit",
 		"same-origin",
 		"include"
-	];
-	const requestCache = [
+	]);
+	const requestCache = /** @type {const} */ ([
 		"default",
 		"no-store",
 		"reload",
 		"no-cache",
 		"force-cache",
 		"only-if-cached"
-	];
+	]);
 	/**
 	* @see https://fetch.spec.whatwg.org/#request-body-header-name
 	*/
-	const requestBodyHeader = [
+	const requestBodyHeader = /** @type {const} */ ([
 		"content-encoding",
 		"content-language",
 		"content-location",
 		"content-type",
 		"content-length"
-	];
+	]);
 	/**
 	* @see https://fetch.spec.whatwg.org/#enumdef-requestduplex
 	*/
-	const requestDuplex = ["half"];
+	const requestDuplex = /** @type {const} */ (["half"]);
 	/**
 	* @see http://fetch.spec.whatwg.org/#forbidden-method
 	*/
-	const forbiddenMethods = [
+	const forbiddenMethods = /** @type {const} */ ([
 		"CONNECT",
 		"TRACE",
 		"TRACK"
-	];
+	]);
 	const forbiddenMethodsSet = new Set(forbiddenMethods);
-	const subresource = [
+	const subresource = /** @type {const} */ ([
 		"audio",
 		"audioworklet",
 		"font",
@@ -3046,7 +3049,7 @@ var require_constants$3 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 		"video",
 		"xslt",
 		""
-	];
+	]);
 	module.exports = {
 		subresource,
 		forbiddenMethods,
@@ -3773,6 +3776,7 @@ var require_util$6 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 			"sha512"
 		];
 		supportedHashes = crypto.getHashes().filter((hash) => possibleRelevantHashes.includes(hash));
+		/* c8 ignore next 3 */
 	} catch {}
 	function responseURL(response) {
 		const urlList = response.urlList;
@@ -11379,8 +11383,8 @@ var require_fetch = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 		}
 		if (!request.headersList.contains("accept", true)) request.headersList.append("accept", "*/*", true);
 		if (!request.headersList.contains("accept-language", true)) request.headersList.append("accept-language", "*", true);
-		if (request.priority === null) {}
-		if (subresourceSet.has(request.destination)) {}
+		request.priority;
+		subresourceSet.has(request.destination);
 		mainFetch(fetchParams).catch((err) => {
 			fetchParams.controller.terminate(err);
 		});
@@ -11412,7 +11416,7 @@ var require_fetch = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 		})();
 		if (recursive) return response;
 		if (response.status !== 0 && !response.internalResponse) {
-			if (request.responseTainting === "cors") {}
+			request.responseTainting;
 			if (request.responseTainting === "basic") response = filterResponse(response, "basic");
 			else if (request.responseTainting === "cors") response = filterResponse(response, "cors");
 			else if (request.responseTainting === "opaque") response = filterResponse(response, "opaque");
@@ -11558,7 +11562,7 @@ var require_fetch = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 		let response = null;
 		let actualResponse = null;
 		const timingInfo = fetchParams.timingInfo;
-		if (request.serviceWorkers === "all") {}
+		request.serviceWorkers;
 		if (response === null) {
 			if (request.redirect === "follow") request.serviceWorkers = "none";
 			actualResponse = response = await httpNetworkOrCacheFetch(fetchParams);
@@ -11633,7 +11637,7 @@ var require_fetch = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 		if (httpRequest.body == null && ["POST", "PUT"].includes(httpRequest.method)) contentLengthHeaderValue = "0";
 		if (contentLength != null) contentLengthHeaderValue = isomorphicEncode(`${contentLength}`);
 		if (contentLengthHeaderValue != null) httpRequest.headersList.append("content-length", contentLengthHeaderValue, true);
-		if (contentLength != null && httpRequest.keepalive) {}
+		contentLength != null && httpRequest.keepalive;
 		if (httpRequest.referrer instanceof URL) httpRequest.headersList.append("referer", isomorphicEncode(httpRequest.referrer.href), true);
 		appendRequestOriginHeader(httpRequest);
 		appendFetchMetadata(httpRequest);
@@ -11650,13 +11654,12 @@ var require_fetch = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 			else httpRequest.headersList.append("accept-encoding", "gzip, deflate", true);
 		}
 		httpRequest.headersList.delete("host", true);
-		if (includeCredentials) {}
 		httpRequest.cache = "no-store";
-		if (httpRequest.cache !== "no-store" && httpRequest.cache !== "reload") {}
+		httpRequest.cache !== "no-store" && httpRequest.cache;
 		if (response == null) {
 			if (httpRequest.cache === "only-if-cached") return makeNetworkError("only if cached");
 			const forwardResponse = await httpNetworkFetch(httpFetchParams, includeCredentials, isNewConnectionFetch);
-			if (!safeMethodsSet.has(httpRequest.method) && forwardResponse.status >= 200 && forwardResponse.status <= 399) {}
+			!safeMethodsSet.has(httpRequest.method) && forwardResponse.status >= 200 && forwardResponse.status;
 			if (response == null) response = forwardResponse;
 		}
 		response.urlList = [...httpRequest.urlList];
@@ -11672,7 +11675,6 @@ var require_fetch = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 			fetchParams.controller.connection.destroy();
 			response = await httpNetworkOrCacheFetch(fetchParams, isAuthenticationFetch, true);
 		}
-		if (isAuthenticationFetch) {}
 		return response;
 	}
 	async function httpNetworkFetch(fetchParams, includeCredentials = false, forceNewConnection = false) {
@@ -11691,7 +11693,7 @@ var require_fetch = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 		let response = null;
 		const timingInfo = fetchParams.timingInfo;
 		request.cache = "no-store";
-		if (request.mode === "websocket") {}
+		request.mode;
 		let requestBody = null;
 		if (request.body == null && fetchParams.processRequestEndOfBody) queueMicrotask(() => fetchParams.processRequestEndOfBody());
 		else if (request.body != null) {
@@ -12252,12 +12254,6 @@ var require_util$4 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	const { types } = __require("node:util");
 	const { StringDecoder } = __require("string_decoder");
 	const { btoa } = __require("node:buffer");
-	/** @type {PropertyDescriptor} */
-	const staticPropertyDescriptors = {
-		enumerable: true,
-		writable: false,
-		configurable: false
-	};
 	/**
 	* @see https://w3c.github.io/FileAPI/#readOperation
 	* @param {import('./filereader').FileReader} fr
@@ -12413,7 +12409,11 @@ var require_util$4 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 		}, new Uint8Array(size));
 	}
 	module.exports = {
-		staticPropertyDescriptors,
+		staticPropertyDescriptors: {
+			enumerable: true,
+			writable: false,
+			configurable: false
+		},
 		readOperation,
 		fireAProgressEvent
 	};
@@ -14217,6 +14217,7 @@ var require_frame = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	let bufIdx = BUFFER_SIZE;
 	try {
 		crypto = __require("node:crypto");
+		/* c8 ignore next 3 */
 	} catch {
 		crypto = { randomFillSync: function randomFillSync(buffer, _offset, _size) {
 			for (let i = 0; i < buffer.length; ++i) buffer[i] = Math.random() * 255 | 0;
@@ -14294,6 +14295,7 @@ var require_connection = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	let crypto;
 	try {
 		crypto = __require("node:crypto");
+		/* c8 ignore next 3 */
 	} catch {}
 	/**
 	* @see https://websockets.spec.whatwg.org/#concept-websocket-establish
@@ -16000,7 +16002,7 @@ var require_undici = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 // node_modules/.pnpm/@actions+http-client@4.0.1/node_modules/@actions/http-client/lib/index.js
 var import_tunnel = /* @__PURE__ */ __toESM(require_tunnel(), 1);
 var import_undici = require_undici();
-var __awaiter$12 = function(thisArg, _arguments, P, generator) {
+var __awaiter$12 = (0, function(thisArg, _arguments, P, generator) {
 	function adopt(value) {
 		return value instanceof P ? value : new P(function(resolve) {
 			resolve(value);
@@ -16026,7 +16028,7 @@ var __awaiter$12 = function(thisArg, _arguments, P, generator) {
 		}
 		step((generator = generator.apply(thisArg, _arguments || [])).next());
 	});
-};
+});
 var HttpCodes;
 (function(HttpCodes) {
 	HttpCodes[HttpCodes["OK"] = 200] = "OK";
@@ -16525,7 +16527,7 @@ var HttpClient = class {
 };
 const lowercaseKeys = (obj) => Object.keys(obj).reduce((c, k) => (c[k.toLowerCase()] = obj[k], c), {});
 // node_modules/.pnpm/@actions+core@3.0.1/node_modules/@actions/core/lib/summary.js
-var __awaiter$9 = function(thisArg, _arguments, P, generator) {
+var __awaiter$9 = (0, function(thisArg, _arguments, P, generator) {
 	function adopt(value) {
 		return value instanceof P ? value : new P(function(resolve) {
 			resolve(value);
@@ -16551,7 +16553,7 @@ var __awaiter$9 = function(thisArg, _arguments, P, generator) {
 		}
 		step((generator = generator.apply(thisArg, _arguments || [])).next());
 	});
-};
+});
 const { access, appendFile, writeFile } = promises;
 const SUMMARY_ENV_VAR = "GITHUB_STEP_SUMMARY";
 var Summary = class {
@@ -16807,7 +16809,7 @@ var Summary = class {
 };
 new Summary();
 // node_modules/.pnpm/@actions+io@3.0.2/node_modules/@actions/io/lib/io-util.js
-var __awaiter$8 = function(thisArg, _arguments, P, generator) {
+var __awaiter$8 = (0, function(thisArg, _arguments, P, generator) {
 	function adopt(value) {
 		return value instanceof P ? value : new P(function(resolve) {
 			resolve(value);
@@ -16833,7 +16835,7 @@ var __awaiter$8 = function(thisArg, _arguments, P, generator) {
 		}
 		step((generator = generator.apply(thisArg, _arguments || [])).next());
 	});
-};
+});
 const { chmod, copyFile: copyFile$1, lstat, mkdir, open, readdir, rename, rm, rmdir, stat, symlink, unlink } = fs.promises;
 const IS_WINDOWS$2 = process.platform === "win32";
 /**
@@ -16936,7 +16938,7 @@ function isUnixExecutable(stats) {
 	return (stats.mode & 1) > 0 || (stats.mode & 8) > 0 && process.getgid !== void 0 && stats.gid === process.getgid() || (stats.mode & 64) > 0 && process.getuid !== void 0 && stats.uid === process.getuid();
 }
 // node_modules/.pnpm/@actions+io@3.0.2/node_modules/@actions/io/lib/io.js
-var __awaiter$7 = function(thisArg, _arguments, P, generator) {
+var __awaiter$7 = (0, function(thisArg, _arguments, P, generator) {
 	function adopt(value) {
 		return value instanceof P ? value : new P(function(resolve) {
 			resolve(value);
@@ -16962,7 +16964,7 @@ var __awaiter$7 = function(thisArg, _arguments, P, generator) {
 		}
 		step((generator = generator.apply(thisArg, _arguments || [])).next());
 	});
-};
+});
 /**
 * Copies a file or folder.
 * Based off of shelljs - https://github.com/shelljs/shelljs/blob/9237f66c52e5daa40458f94f9565e18e8132f5a6/src/cp.js
@@ -17116,7 +17118,7 @@ function copyFile(srcFile, destFile, force) {
 	});
 }
 // node_modules/.pnpm/@actions+exec@3.0.0/node_modules/@actions/exec/lib/toolrunner.js
-var __awaiter$6 = function(thisArg, _arguments, P, generator) {
+var __awaiter$6 = (0, function(thisArg, _arguments, P, generator) {
 	function adopt(value) {
 		return value instanceof P ? value : new P(function(resolve) {
 			resolve(value);
@@ -17142,7 +17144,7 @@ var __awaiter$6 = function(thisArg, _arguments, P, generator) {
 		}
 		step((generator = generator.apply(thisArg, _arguments || [])).next());
 	});
-};
+});
 const IS_WINDOWS$1 = process.platform === "win32";
 var ToolRunner = class extends events.EventEmitter {
 	constructor(toolPath, args, options) {
@@ -17473,7 +17475,7 @@ var ExecState = class ExecState extends events.EventEmitter {
 	}
 };
 // node_modules/.pnpm/@actions+exec@3.0.0/node_modules/@actions/exec/lib/exec.js
-var __awaiter$5 = function(thisArg, _arguments, P, generator) {
+var __awaiter$5 = (0, function(thisArg, _arguments, P, generator) {
 	function adopt(value) {
 		return value instanceof P ? value : new P(function(resolve) {
 			resolve(value);
@@ -17499,7 +17501,7 @@ var __awaiter$5 = function(thisArg, _arguments, P, generator) {
 		}
 		step((generator = generator.apply(thisArg, _arguments || [])).next());
 	});
-};
+});
 /**
 * Exec a command.
 * Output will be streamed to the live console.
@@ -19477,7 +19479,7 @@ async function getJson(url, token) {
 	return result;
 }
 // node_modules/.pnpm/@actions+tool-cache@4.0.0/node_modules/@actions/tool-cache/lib/retry-helper.js
-var __awaiter$1 = function(thisArg, _arguments, P, generator) {
+var __awaiter$1 = (0, function(thisArg, _arguments, P, generator) {
 	function adopt(value) {
 		return value instanceof P ? value : new P(function(resolve) {
 			resolve(value);
@@ -19503,7 +19505,7 @@ var __awaiter$1 = function(thisArg, _arguments, P, generator) {
 		}
 		step((generator = generator.apply(thisArg, _arguments || [])).next());
 	});
-};
+});
 /**
 * Internal class for retries
 */
@@ -19543,7 +19545,7 @@ var RetryHelper = class {
 	}
 };
 // node_modules/.pnpm/@actions+tool-cache@4.0.0/node_modules/@actions/tool-cache/lib/tool-cache.js
-var __awaiter = function(thisArg, _arguments, P, generator) {
+var __awaiter = (0, function(thisArg, _arguments, P, generator) {
 	function adopt(value) {
 		return value instanceof P ? value : new P(function(resolve) {
 			resolve(value);
@@ -19569,7 +19571,7 @@ var __awaiter = function(thisArg, _arguments, P, generator) {
 		}
 		step((generator = generator.apply(thisArg, _arguments || [])).next());
 	});
-};
+});
 var HTTPError = class extends Error {
 	constructor(httpStatusCode) {
 		super(`Unexpected HTTP response: ${httpStatusCode}`);
@@ -21389,7 +21391,7 @@ var require_dist$5 = /* @__PURE__ */ __commonJSMin(((exports) => {
 		}
 	});
 }));
-// node_modules/.pnpm/@sigstore+tuf@5.0.1/node_modules/@sigstore/tuf/dist/appdata.js
+// node_modules/.pnpm/@sigstore+tuf@5.0.2/node_modules/@sigstore/tuf/dist/appdata.js
 var require_appdata = /* @__PURE__ */ __commonJSMin(((exports, module, this$25) => {
 	var __importDefault = this$25 && this$25.__importDefault || function(mod) {
 		return mod && mod.__esModule ? mod : { "default": mod };
@@ -21802,7 +21804,7 @@ var require_oid$1 = /* @__PURE__ */ __commonJSMin(((exports) => {
 	}
 }));
 // node_modules/.pnpm/@tufjs+models@5.0.3/node_modules/@tufjs/models/dist/utils/key.js
-var require_key$2 = /* @__PURE__ */ __commonJSMin(((exports, module, this$20) => {
+var require_key$3 = /* @__PURE__ */ __commonJSMin(((exports, module, this$20) => {
 	var __importDefault = this$20 && this$20.__importDefault || function(mod) {
 		return mod && mod.__esModule ? mod : { "default": mod };
 	};
@@ -21933,7 +21935,7 @@ var require_key$2 = /* @__PURE__ */ __commonJSMin(((exports, module, this$20) =>
 	const isHex = (key) => /^[0-9a-fA-F]+$/.test(key);
 }));
 // node_modules/.pnpm/@tufjs+models@5.0.3/node_modules/@tufjs/models/dist/key.js
-var require_key$1 = /* @__PURE__ */ __commonJSMin(((exports, module, this$19) => {
+var require_key$2 = /* @__PURE__ */ __commonJSMin(((exports, module, this$19) => {
 	var __importDefault = this$19 && this$19.__importDefault || function(mod) {
 		return mod && mod.__esModule ? mod : { "default": mod };
 	};
@@ -21942,7 +21944,7 @@ var require_key$1 = /* @__PURE__ */ __commonJSMin(((exports, module, this$19) =>
 	const util_1 = __importDefault(__require("util"));
 	const error_1 = require_error$5();
 	const utils_1 = require_utils();
-	const key_1 = require_key$2();
+	const key_1 = require_key$3();
 	exports.Key = class Key {
 		keyID;
 		keyType;
@@ -22320,6 +22322,7 @@ var require_commonjs$2 = /* @__PURE__ */ __commonJSMin(((exports) => {
 						masked = masked.slice(m.end + 1);
 						continue;
 					}
+					/* c8 ignore stop */
 				}
 				let dropsEmpties = dropEmpties && !m.post.length && !pre;
 				for (let d = 0; dropsEmpties && d < acc.length; d++) if (acc[d]) dropsEmpties = false;
@@ -24148,6 +24151,7 @@ var require_commonjs = /* @__PURE__ */ __commonJSMin(((exports) => {
 			if (fi === fl && pi === pl) return true;
 			else if (fi === fl) return partial;
 			else if (pi === pl) return fi === fl - 1 && file[fi] === "";
+			/* c8 ignore start */
 			else throw new Error("wtf?");
 			/* c8 ignore stop */
 		}
@@ -24477,7 +24481,7 @@ var require_root = /* @__PURE__ */ __commonJSMin(((exports, module, this$17) => 
 	const util_1 = __importDefault(__require("util"));
 	const base_1 = require_base();
 	const error_1 = require_error$5();
-	const key_1 = require_key$1();
+	const key_1 = require_key$2();
 	const role_1 = require_role();
 	const utils_1 = require_utils();
 	exports.Root = class Root extends base_1.Signed {
@@ -24669,7 +24673,7 @@ var require_delegations = /* @__PURE__ */ __commonJSMin(((exports, module, this$
 	exports.Delegations = void 0;
 	const util_1 = __importDefault(__require("util"));
 	const error_1 = require_error$5();
-	const key_1 = require_key$1();
+	const key_1 = require_key$2();
 	const role_1 = require_role();
 	const utils_1 = require_utils();
 	exports.Delegations = class Delegations {
@@ -25015,7 +25019,7 @@ var require_dist$4 = /* @__PURE__ */ __commonJSMin(((exports) => {
 			return file_1.TargetFile;
 		}
 	});
-	var key_1 = require_key$1();
+	var key_1 = require_key$2();
 	Object.defineProperty(exports, "Key", {
 		enumerable: true,
 		get: function() {
@@ -26679,11 +26683,11 @@ var require_dist$3 = /* @__PURE__ */ __commonJSMin(((exports) => {
 		}
 	});
 }));
-// node_modules/.pnpm/@sigstore+tuf@5.0.1/node_modules/@sigstore/tuf/package.json
+// node_modules/.pnpm/@sigstore+tuf@5.0.2/node_modules/@sigstore/tuf/package.json
 var require_package = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	module.exports = {
 		"name": "@sigstore/tuf",
-		"version": "5.0.1",
+		"version": "5.0.2",
 		"description": "Client for the Sigstore TUF repository",
 		"main": "dist/index.js",
 		"types": "dist/index.d.ts",
@@ -26704,17 +26708,17 @@ var require_package = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 		"publishConfig": { "provenance": true },
 		"devDependencies": {
 			"@sigstore/jest": "^0.0.0",
-			"@tufjs/repo-mock": "^5.0.2",
+			"@tufjs/repo-mock": "^5.0.3",
 			"@types/make-fetch-happen": "^10.0.4"
 		},
 		"dependencies": {
 			"@sigstore/protobuf-specs": "^0.5.2",
-			"tuf-js": "^6.0.2"
+			"tuf-js": "^6.0.3"
 		},
 		"engines": { "node": "^22.22.2 || ^24.15.0 || >=26.0.0" }
 	};
 }));
-// node_modules/.pnpm/@sigstore+tuf@5.0.1/node_modules/@sigstore/tuf/dist/error.js
+// node_modules/.pnpm/@sigstore+tuf@5.0.2/node_modules/@sigstore/tuf/dist/error.js
 var require_error$3 = /* @__PURE__ */ __commonJSMin(((exports) => {
 	Object.defineProperty(exports, "__esModule", { value: true });
 	exports.TUFError = void 0;
@@ -26730,7 +26734,7 @@ var require_error$3 = /* @__PURE__ */ __commonJSMin(((exports) => {
 	};
 	exports.TUFError = TUFError;
 }));
-// node_modules/.pnpm/@sigstore+tuf@5.0.1/node_modules/@sigstore/tuf/dist/target.js
+// node_modules/.pnpm/@sigstore+tuf@5.0.2/node_modules/@sigstore/tuf/dist/target.js
 var require_target = /* @__PURE__ */ __commonJSMin(((exports, module, this$9) => {
 	var __importDefault = this$9 && this$9.__importDefault || function(mod) {
 		return mod && mod.__esModule ? mod : { "default": mod };
@@ -26780,7 +26784,7 @@ var require_target = /* @__PURE__ */ __commonJSMin(((exports, module, this$9) =>
 		return path;
 	}
 }));
-// node_modules/.pnpm/@sigstore+tuf@5.0.1/node_modules/@sigstore/tuf/seeds.json
+// node_modules/.pnpm/@sigstore+tuf@5.0.2/node_modules/@sigstore/tuf/seeds.json
 var require_seeds = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	module.exports = { "https://tuf-repo-cdn.sigstore.dev": {
 		"root.json": "ewogInNpZ25hdHVyZXMiOiBbCiAgewogICAia2V5aWQiOiAiZTcxYTU0ZDU0MzgzNWJhODZhZGFkOTQ2MDM3OWM3NjQxZmI4NzI2ZDE2NGVhNzY2ODAxYTFjNTIyYWJhN2VhMiIsCiAgICJzaWciOiAiMzA0NTAyMjA2NWM2OGYyOGViZTQ0ZDBhNGUwNDdhNmUyODdmOTY2OWM4ZTNiMzFlMDg1MzYzOTZjNjdhMTQ4MzMyNmJlOGM2MDIyMTAwZTc1MjRhODg5ZTQwZGUwZGY4NDIzMWRkNDBlMWZjYzU3ZmJiYmY2MjA1NWMxNzA3NjU2ODMwN2RiYzUwOTA0NiIKICB9LAogIHsKICAgImtleWlkIjogIjIyZjRjYWVjNmQ4ZTZmOTU1NWFmNjZiM2Q0YzNjYjA2YTNiYjIzZmRjN2UzOWM5MTZjNjFmNDYyZTZmNTJiMDYiLAogICAic2lnIjogIjMwNDUwMjIwNmZlZGM0YTM4MmEwYzUxNTVlODEyYzliNzQ2MWZlMzg4ZWY3MDRmZWY5ZTA5M2M1YzIzNmUyMGFiYmY4ZTY2MjAyMjEwMDhiYmVjMzZiNjNiZjliYWViYzAzYTgzYzc3MGNmOTM4N2VmYzkwOTA3ZWI4MzA3MGI3YTg3NTEyOTUxMmQ2ODciCiAgfSwKICB7CiAgICJrZXlpZCI6ICI2MTY0MzgzODEyNWI0NDBiNDBkYjY5NDJmNWNiNWEzMWMwZGMwNDM2ODMxNmViMmFhYTU4Yjk1OTA0YTU4MjIyIiwKICAgInNpZyI6ICIzMDQ1MDIyMDQ2OGY0MjE5ZGI1MWM3ZTgxNWUxZTNkMzNkOTk4Nzg3OGFhMTJhZWFmMzMxNjA0ZDUxODBkZDYwYjE5ZGZiMzUwMjIxMDA5Zjc3OGVmNWU5NjY0N2MwOGJkMjNkNjNmNjljMGNjZTZmYzM1M2Q3NDdiOWQ1MWYzNWRjMGY4Njc4ZGU5ZmVmIgogIH0sCiAgewogICAia2V5aWQiOiAiYTY4N2U1YmY0ZmFiODJiMGVlNThkNDZlMDVjOTUzNTE0NWEyYzlhZmI0NThmNDNkNDJiNDVjYTBmZGNlMmE3MCIsCiAgICJzaWciOiAiMzA0NTAyMjAyOWUyNTE4YTdiY2FjMDVlYzBiMjI3ODA5Y2UwYzk2OTQwNjc0MzQxMmY5MGRjNTI1NTQwMWFmYjEzMzYzZjQ2MDIyMTAwODdhNjQxODIyNDllNDFkZDExZGU5MWM5ZjM4NWEzMzY1OWJkNjAxNDdhOTNkMTNjODZiN2E2NGU0NDdmOTgyNiIKICB9LAogIHsKICAgImtleWlkIjogIjE4M2U2NGYzNzY3MGRjMTNjYTBkMjg5OTVhMzA1M2YzNzQwOTU0ZGRjZTQ0MzIxYTQxZTQ2NTM0Y2Y0NGU2MzIiLAogICAic2lnIjogIjMwNDUwMjIxMDA4MDUxYzQ1NmVkMmJmNDhhYTVmYzU3NDI5MjhhYjA5MDQyNjZjMWQ2YmRkZTVmYzc1YWUyMGYxMmQwOThhOTU1MDIyMDNjYzY4M2JkODY3OTM4MDhlNmM5Zjg5ZTJjYTkzZjgwYjAwYzZlYTY0ODgwYWM0ZTM3ZGI2OWUyZTg2YjI0ZTMiCiAgfQogXSwKICJzaWduZWQiOiB7CiAgIl90eXBlIjogInJvb3QiLAogICJjb25zaXN0ZW50X3NuYXBzaG90IjogdHJ1ZSwKICAiZXhwaXJlcyI6ICIyMDI3LTA0LTIyVDE5OjI3OjMxWiIsCiAgImtleXMiOiB7CiAgICIwYzg3NDMyYzNiZjA5ZmQ5OTE4OWZkYzMyZmE1ZWFlZGY0ZTRhNWZhYzdiYWI3M2ZhMDRhMmUwZmM2NGFmNmY1IjogewogICAgImtleWlkX2hhc2hfYWxnb3JpdGhtcyI6IFsKICAgICAic2hhMjU2IiwKICAgICAic2hhNTEyIgogICAgXSwKICAgICJrZXl0eXBlIjogImVjZHNhIiwKICAgICJrZXl2YWwiOiB7CiAgICAgInB1YmxpYyI6ICItLS0tLUJFR0lOIFBVQkxJQyBLRVktLS0tLVxuTUZrd0V3WUhLb1pJemowQ0FRWUlLb1pJemowREFRY0RRZ0FFV1JpR3I1K2orM0o1U3NIK1p0cjVuRTJIMndPN1xuQlYrbk8zczkzZ0xjYTE4cVRPekhZMW9XeUFHRHlrTVNzR1RVQlN0OUQrQW4wS2ZLc0QybWZTTTQyUT09XG4tLS0tLUVORCBQVUJMSUMgS0VZLS0tLS1cbiIKICAgIH0sCiAgICAic2NoZW1lIjogImVjZHNhLXNoYTItbmlzdHAyNTYiLAogICAgIngtdHVmLW9uLWNpLW9ubGluZS11cmkiOiAiZ2Nwa21zOnByb2plY3RzL3NpZ3N0b3JlLXJvb3Qtc2lnbmluZy9sb2NhdGlvbnMvZ2xvYmFsL2tleVJpbmdzL3Jvb3QvY3J5cHRvS2V5cy90aW1lc3RhbXAvY3J5cHRvS2V5VmVyc2lvbnMvMSIKICAgfSwKICAgIjE4M2U2NGYzNzY3MGRjMTNjYTBkMjg5OTVhMzA1M2YzNzQwOTU0ZGRjZTQ0MzIxYTQxZTQ2NTM0Y2Y0NGU2MzIiOiB7CiAgICAia2V5dHlwZSI6ICJlY2RzYSIsCiAgICAia2V5dmFsIjogewogICAgICJwdWJsaWMiOiAiLS0tLS1CRUdJTiBQVUJMSUMgS0VZLS0tLS1cbk1Ga3dFd1lIS29aSXpqMENBUVlJS29aSXpqMERBUWNEUWdBRU14cFBPSkNJWjVvdEc0MTA2ZkdKc2VFUWkzVjlcbnBrTVlRNHV5VjlUajFNN1dIWEl5TEcramtmdnVHMGdsUTFKWmJSWlpCVjNnQVI0c29qZEdISVNlb3c9PVxuLS0tLS1FTkQgUFVCTElDIEtFWS0tLS0tXG4iCiAgICB9LAogICAgInNjaGVtZSI6ICJlY2RzYS1zaGEyLW5pc3RwMjU2IiwKICAgICJ4LXR1Zi1vbi1jaS1rZXlvd25lciI6ICJAbGFuY2UiCiAgIH0sCiAgICIyMmY0Y2FlYzZkOGU2Zjk1NTVhZjY2YjNkNGMzY2IwNmEzYmIyM2ZkYzdlMzljOTE2YzYxZjQ2MmU2ZjUyYjA2IjogewogICAgImtleWlkX2hhc2hfYWxnb3JpdGhtcyI6IFsKICAgICAic2hhMjU2IiwKICAgICAic2hhNTEyIgogICAgXSwKICAgICJrZXl0eXBlIjogImVjZHNhIiwKICAgICJrZXl2YWwiOiB7CiAgICAgInB1YmxpYyI6ICItLS0tLUJFR0lOIFBVQkxJQyBLRVktLS0tLVxuTUZrd0V3WUhLb1pJemowQ0FRWUlLb1pJemowREFRY0RRZ0FFekJ6Vk9tSENQb2pNVkxTSTM2NFdpaVY4TlByRFxuNklnUnhWbGlza3ovdit5M0pFUjVtY1ZHY09ObGlEY1dNQzVKMmxmSG1qUE5QaGI0SDd4bThMemZTQT09XG4tLS0tLUVORCBQVUJMSUMgS0VZLS0tLS1cbiIKICAgIH0sCiAgICAic2NoZW1lIjogImVjZHNhLXNoYTItbmlzdHAyNTYiLAogICAgIngtdHVmLW9uLWNpLWtleW93bmVyIjogIkBzYW50aWFnb3RvcnJlcyIKICAgfSwKICAgIjYxNjQzODM4MTI1YjQ0MGI0MGRiNjk0MmY1Y2I1YTMxYzBkYzA0MzY4MzE2ZWIyYWFhNThiOTU5MDRhNTgyMjIiOiB7CiAgICAia2V5aWRfaGFzaF9hbGdvcml0aG1zIjogWwogICAgICJzaGEyNTYiLAogICAgICJzaGE1MTIiCiAgICBdLAogICAgImtleXR5cGUiOiAiZWNkc2EiLAogICAgImtleXZhbCI6IHsKICAgICAicHVibGljIjogIi0tLS0tQkVHSU4gUFVCTElDIEtFWS0tLS0tXG5NRmt3RXdZSEtvWkl6ajBDQVFZSUtvWkl6ajBEQVFjRFFnQUVpbmlrU3NBUW1Za05lSDVlWXEvQ25JekxhYWNPXG54bFNhYXdRRE93cUt5L3RDcXhxNXh4UFNKYzIxSzRXSWhzOUd5T2tLZnp1ZVkzR0lMemNNSlo0Y1d3PT1cbi0tLS0tRU5EIFBVQkxJQyBLRVktLS0tLVxuIgogICAgfSwKICAgICJzY2hlbWUiOiAiZWNkc2Etc2hhMi1uaXN0cDI1NiIsCiAgICAieC10dWYtb24tY2kta2V5b3duZXIiOiAiQGJvYmNhbGxhd2F5IgogICB9LAogICAiYTY4N2U1YmY0ZmFiODJiMGVlNThkNDZlMDVjOTUzNTE0NWEyYzlhZmI0NThmNDNkNDJiNDVjYTBmZGNlMmE3MCI6IHsKICAgICJrZXlpZF9oYXNoX2FsZ29yaXRobXMiOiBbCiAgICAgInNoYTI1NiIsCiAgICAgInNoYTUxMiIKICAgIF0sCiAgICAia2V5dHlwZSI6ICJlY2RzYSIsCiAgICAia2V5dmFsIjogewogICAgICJwdWJsaWMiOiAiLS0tLS1CRUdJTiBQVUJMSUMgS0VZLS0tLS1cbk1Ga3dFd1lIS29aSXpqMENBUVlJS29aSXpqMERBUWNEUWdBRTBnaHJoOTJMdzFZcjNpZEdWNVdxQ3RNREI4Q3hcbitEOGhkQzR3MlpMTklwbFZSb1ZHTHNrWWEzZ2hlTXlPamlKOGtQaTE1YVEyLy83UCtvajdVdkpQR3c9PVxuLS0tLS1FTkQgUFVCTElDIEtFWS0tLS0tXG4iCiAgICB9LAogICAgInNjaGVtZSI6ICJlY2RzYS1zaGEyLW5pc3RwMjU2IiwKICAgICJ4LXR1Zi1vbi1jaS1rZXlvd25lciI6ICJAam9zaHVhZ2wiCiAgIH0sCiAgICJlNzFhNTRkNTQzODM1YmE4NmFkYWQ5NDYwMzc5Yzc2NDFmYjg3MjZkMTY0ZWE3NjY4MDFhMWM1MjJhYmE3ZWEyIjogewogICAgImtleWlkX2hhc2hfYWxnb3JpdGhtcyI6IFsKICAgICAic2hhMjU2IiwKICAgICAic2hhNTEyIgogICAgXSwKICAgICJrZXl0eXBlIjogImVjZHNhIiwKICAgICJrZXl2YWwiOiB7CiAgICAgInB1YmxpYyI6ICItLS0tLUJFR0lOIFBVQkxJQyBLRVktLS0tLVxuTUZrd0V3WUhLb1pJemowQ0FRWUlLb1pJemowREFRY0RRZ0FFRVhzejNTWlhGYjhqTVY0Mmo2cEpseWpialI4S1xuTjNCd29jZXhxNkxNSWI1cXNXS09RdkxOMTZOVWVmTGM0SHN3T291bVJzVlZhYWpTcFFTNmZvYmtSdz09XG4tLS0tLUVORCBQVUJMSUMgS0VZLS0tLS1cbiIKICAgIH0sCiAgICAic2NoZW1lIjogImVjZHNhLXNoYTItbmlzdHAyNTYiLAogICAgIngtdHVmLW9uLWNpLWtleW93bmVyIjogIkBtbm02NzgiCiAgIH0KICB9LAogICJyb2xlcyI6IHsKICAgInJvb3QiOiB7CiAgICAia2V5aWRzIjogWwogICAgICJlNzFhNTRkNTQzODM1YmE4NmFkYWQ5NDYwMzc5Yzc2NDFmYjg3MjZkMTY0ZWE3NjY4MDFhMWM1MjJhYmE3ZWEyIiwKICAgICAiMjJmNGNhZWM2ZDhlNmY5NTU1YWY2NmIzZDRjM2NiMDZhM2JiMjNmZGM3ZTM5YzkxNmM2MWY0NjJlNmY1MmIwNiIsCiAgICAgIjYxNjQzODM4MTI1YjQ0MGI0MGRiNjk0MmY1Y2I1YTMxYzBkYzA0MzY4MzE2ZWIyYWFhNThiOTU5MDRhNTgyMjIiLAogICAgICJhNjg3ZTViZjRmYWI4MmIwZWU1OGQ0NmUwNWM5NTM1MTQ1YTJjOWFmYjQ1OGY0M2Q0MmI0NWNhMGZkY2UyYTcwIiwKICAgICAiMTgzZTY0ZjM3NjcwZGMxM2NhMGQyODk5NWEzMDUzZjM3NDA5NTRkZGNlNDQzMjFhNDFlNDY1MzRjZjQ0ZTYzMiIKICAgIF0sCiAgICAidGhyZXNob2xkIjogMwogICB9LAogICAic25hcHNob3QiOiB7CiAgICAia2V5aWRzIjogWwogICAgICIwYzg3NDMyYzNiZjA5ZmQ5OTE4OWZkYzMyZmE1ZWFlZGY0ZTRhNWZhYzdiYWI3M2ZhMDRhMmUwZmM2NGFmNmY1IgogICAgXSwKICAgICJ0aHJlc2hvbGQiOiAxLAogICAgIngtdHVmLW9uLWNpLWV4cGlyeS1wZXJpb2QiOiAzNjUwLAogICAgIngtdHVmLW9uLWNpLXNpZ25pbmctcGVyaW9kIjogMzY1CiAgIH0sCiAgICJ0YXJnZXRzIjogewogICAgImtleWlkcyI6IFsKICAgICAiZTcxYTU0ZDU0MzgzNWJhODZhZGFkOTQ2MDM3OWM3NjQxZmI4NzI2ZDE2NGVhNzY2ODAxYTFjNTIyYWJhN2VhMiIsCiAgICAgIjIyZjRjYWVjNmQ4ZTZmOTU1NWFmNjZiM2Q0YzNjYjA2YTNiYjIzZmRjN2UzOWM5MTZjNjFmNDYyZTZmNTJiMDYiLAogICAgICI2MTY0MzgzODEyNWI0NDBiNDBkYjY5NDJmNWNiNWEzMWMwZGMwNDM2ODMxNmViMmFhYTU4Yjk1OTA0YTU4MjIyIiwKICAgICAiYTY4N2U1YmY0ZmFiODJiMGVlNThkNDZlMDVjOTUzNTE0NWEyYzlhZmI0NThmNDNkNDJiNDVjYTBmZGNlMmE3MCIsCiAgICAgIjE4M2U2NGYzNzY3MGRjMTNjYTBkMjg5OTVhMzA1M2YzNzQwOTU0ZGRjZTQ0MzIxYTQxZTQ2NTM0Y2Y0NGU2MzIiCiAgICBdLAogICAgInRocmVzaG9sZCI6IDMKICAgfSwKICAgInRpbWVzdGFtcCI6IHsKICAgICJrZXlpZHMiOiBbCiAgICAgIjBjODc0MzJjM2JmMDlmZDk5MTg5ZmRjMzJmYTVlYWVkZjRlNGE1ZmFjN2JhYjczZmEwNGEyZTBmYzY0YWY2ZjUiCiAgICBdLAogICAgInRocmVzaG9sZCI6IDEsCiAgICAieC10dWYtb24tY2ktZXhwaXJ5LXBlcmlvZCI6IDcsCiAgICAieC10dWYtb24tY2ktc2lnbmluZy1wZXJpb2QiOiA2CiAgIH0KICB9LAogICJzcGVjX3ZlcnNpb24iOiAiMS4wIiwKICAidmVyc2lvbiI6IDE2LAogICJ4LXR1Zi1vbi1jaS1leHBpcnktcGVyaW9kIjogMTk3LAogICJ4LXR1Zi1vbi1jaS1zaWduaW5nLXBlcmlvZCI6IDQ2CiB9Cn0=",
@@ -26790,7 +26794,7 @@ var require_seeds = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 		}
 	} };
 }));
-// node_modules/.pnpm/@sigstore+tuf@5.0.1/node_modules/@sigstore/tuf/dist/client.js
+// node_modules/.pnpm/@sigstore+tuf@5.0.2/node_modules/@sigstore/tuf/dist/client.js
 var require_client = /* @__PURE__ */ __commonJSMin(((exports, module, this$8) => {
 	var __importDefault = this$8 && this$8.__importDefault || function(mod) {
 		return mod && mod.__esModule ? mod : { "default": mod };
@@ -26873,7 +26877,7 @@ var require_client = /* @__PURE__ */ __commonJSMin(((exports, module, this$8) =>
 		});
 	}
 }));
-// node_modules/.pnpm/@sigstore+tuf@5.0.1/node_modules/@sigstore/tuf/dist/index.js
+// node_modules/.pnpm/@sigstore+tuf@5.0.2/node_modules/@sigstore/tuf/dist/index.js
 var require_dist$2 = /* @__PURE__ */ __commonJSMin(((exports) => {
 	Object.defineProperty(exports, "__esModule", { value: true });
 	exports.TUFError = exports.DEFAULT_MIRROR_URL = void 0;
@@ -26887,11 +26891,15 @@ var require_dist$2 = /* @__PURE__ */ __commonJSMin(((exports) => {
 	const DEFAULT_RETRY = { retries: 2 };
 	const DEFAULT_TIMEOUT = 5e3;
 	const TRUSTED_ROOT_TARGET = "trusted_root.json";
-	async function getTrustedRoot(options = {}) {
+	async function getTrustedRoot(
+	/* istanbul ignore next */
+	options = {}) {
 		const trustedRoot = await createClient(options).getTarget(TRUSTED_ROOT_TARGET);
 		return protobuf_specs_1.TrustedRoot.fromJSON(JSON.parse(trustedRoot));
 	}
-	async function initTUF(options = {}) {
+	async function initTUF(
+	/* istanbul ignore next */
+	options = {}) {
 		const client = createClient(options);
 		return client.refresh().then(() => client);
 	}
@@ -26915,7 +26923,7 @@ var require_dist$2 = /* @__PURE__ */ __commonJSMin(((exports) => {
 		}
 	});
 }));
-// node_modules/.pnpm/@sigstore+core@4.0.1/node_modules/@sigstore/core/dist/stream.js
+// node_modules/.pnpm/@sigstore+core@4.0.2/node_modules/@sigstore/core/dist/stream.js
 var require_stream = /* @__PURE__ */ __commonJSMin(((exports) => {
 	Object.defineProperty(exports, "__esModule", { value: true });
 	exports.ByteStream = void 0;
@@ -27007,7 +27015,7 @@ var require_stream = /* @__PURE__ */ __commonJSMin(((exports) => {
 		}
 	};
 }));
-// node_modules/.pnpm/@sigstore+core@4.0.1/node_modules/@sigstore/core/dist/asn1/error.js
+// node_modules/.pnpm/@sigstore+core@4.0.2/node_modules/@sigstore/core/dist/asn1/error.js
 var require_error$2 = /* @__PURE__ */ __commonJSMin(((exports) => {
 	Object.defineProperty(exports, "__esModule", { value: true });
 	exports.ASN1TypeError = exports.ASN1ParseError = void 0;
@@ -27016,7 +27024,7 @@ var require_error$2 = /* @__PURE__ */ __commonJSMin(((exports) => {
 	var ASN1TypeError = class extends Error {};
 	exports.ASN1TypeError = ASN1TypeError;
 }));
-// node_modules/.pnpm/@sigstore+core@4.0.1/node_modules/@sigstore/core/dist/asn1/length.js
+// node_modules/.pnpm/@sigstore+core@4.0.2/node_modules/@sigstore/core/dist/asn1/length.js
 var require_length = /* @__PURE__ */ __commonJSMin(((exports) => {
 	Object.defineProperty(exports, "__esModule", { value: true });
 	exports.decodeLength = decodeLength;
@@ -27048,7 +27056,7 @@ var require_length = /* @__PURE__ */ __commonJSMin(((exports) => {
 		return Buffer.from([128 | bytes.length, ...bytes]);
 	}
 }));
-// node_modules/.pnpm/@sigstore+core@4.0.1/node_modules/@sigstore/core/dist/asn1/parse.js
+// node_modules/.pnpm/@sigstore+core@4.0.2/node_modules/@sigstore/core/dist/asn1/parse.js
 var require_parse = /* @__PURE__ */ __commonJSMin(((exports) => {
 	Object.defineProperty(exports, "__esModule", { value: true });
 	exports.parseInteger = parseInteger;
@@ -27125,7 +27133,7 @@ var require_parse = /* @__PURE__ */ __commonJSMin(((exports) => {
 		return bits;
 	}
 }));
-// node_modules/.pnpm/@sigstore+core@4.0.1/node_modules/@sigstore/core/dist/asn1/tag.js
+// node_modules/.pnpm/@sigstore+core@4.0.2/node_modules/@sigstore/core/dist/asn1/tag.js
 var require_tag = /* @__PURE__ */ __commonJSMin(((exports) => {
 	Object.defineProperty(exports, "__esModule", { value: true });
 	exports.ASN1Tag = void 0;
@@ -27193,7 +27201,7 @@ var require_tag = /* @__PURE__ */ __commonJSMin(((exports) => {
 	};
 	exports.ASN1Tag = ASN1Tag;
 }));
-// node_modules/.pnpm/@sigstore+core@4.0.1/node_modules/@sigstore/core/dist/asn1/obj.js
+// node_modules/.pnpm/@sigstore+core@4.0.2/node_modules/@sigstore/core/dist/asn1/obj.js
 var require_obj = /* @__PURE__ */ __commonJSMin(((exports) => {
 	Object.defineProperty(exports, "__esModule", { value: true });
 	exports.ASN1Obj = void 0;
@@ -27278,7 +27286,7 @@ var require_obj = /* @__PURE__ */ __commonJSMin(((exports) => {
 		return subs;
 	}
 }));
-// node_modules/.pnpm/@sigstore+core@4.0.1/node_modules/@sigstore/core/dist/asn1/index.js
+// node_modules/.pnpm/@sigstore+core@4.0.2/node_modules/@sigstore/core/dist/asn1/index.js
 var require_asn1 = /* @__PURE__ */ __commonJSMin(((exports) => {
 	Object.defineProperty(exports, "__esModule", { value: true });
 	exports.ASN1Obj = void 0;
@@ -27290,7 +27298,72 @@ var require_asn1 = /* @__PURE__ */ __commonJSMin(((exports) => {
 		}
 	});
 }));
-// node_modules/.pnpm/@sigstore+core@4.0.1/node_modules/@sigstore/core/dist/crypto.js
+// node_modules/.pnpm/@sigstore+core@4.0.2/node_modules/@sigstore/core/dist/ed25519.js
+var require_ed25519 = /* @__PURE__ */ __commonJSMin(((exports) => {
+	Object.defineProperty(exports, "__esModule", { value: true });
+	exports.ED25519_D = void 0;
+	exports.isEd25519Key = isEd25519Key;
+	exports.assertValidEd25519Key = assertValidEd25519Key;
+	exports.isValidEd25519Key = isValidEd25519Key;
+	exports.isValidEd25519Signature = isValidEd25519Signature;
+	exports.isValidEd25519Point = isValidEd25519Point;
+	const ED25519_P = (BigInt(1) << BigInt(255)) - BigInt(19);
+	exports.ED25519_D = mod(-BigInt(121665) * modPow(BigInt(121666), ED25519_P - BigInt(2), ED25519_P), ED25519_P);
+	const ED25519_ORDER_8_Y = BigInt("0x7a03ac9277fdc74ec6cc392cfa53202a0f67100d760b3cba4fd84d3d706a17c7");
+	const ED25519_SMALL_ORDER_Y = /* @__PURE__ */ new Set([
+		BigInt(0),
+		BigInt(1),
+		ED25519_P - BigInt(1),
+		ED25519_ORDER_8_Y,
+		ED25519_P - ED25519_ORDER_8_Y
+	]);
+	function isEd25519Key(key) {
+		return key.asymmetricKeyType === "ed25519";
+	}
+	function assertValidEd25519Key(key) {
+		if (!isValidEd25519Key(key)) throw new Error("invalid Ed25519 public key: small-order, non-canonical or off-curve point");
+	}
+	function isValidEd25519Key(key) {
+		const spki = key.export({
+			format: "der",
+			type: "spki"
+		});
+		/* istanbul ignore if */
+		if (spki.length !== 44) return false;
+		return isValidEd25519Point(spki.subarray(12));
+	}
+	function isValidEd25519Signature(signature) {
+		return signature.length === 64 && isValidEd25519Point(signature.subarray(0, 32));
+	}
+	function isValidEd25519Point(encoded) {
+		if (encoded.length !== 32) return false;
+		let y = BigInt(0);
+		for (let i = 31; i >= 0; i--) {
+			const byte = i === 31 ? encoded[i] & 127 : encoded[i];
+			y = y << BigInt(8) | BigInt(byte);
+		}
+		if (y >= ED25519_P) return false;
+		if (ED25519_SMALL_ORDER_Y.has(y)) return false;
+		const y2 = mod(y * y, ED25519_P);
+		return modPow(mod(mod(y2 - BigInt(1), ED25519_P) * modPow(mod(exports.ED25519_D * y2 + BigInt(1), ED25519_P), ED25519_P - BigInt(2), ED25519_P), ED25519_P), (ED25519_P - BigInt(1)) / BigInt(2), ED25519_P) === BigInt(1);
+	}
+	function mod(a, m) {
+		const r = a % m;
+		return r >= BigInt(0) ? r : r + m;
+	}
+	function modPow(base, exp, m) {
+		let result = BigInt(1);
+		let b = mod(base, m);
+		let e = exp;
+		while (e > BigInt(0)) {
+			if (e & BigInt(1)) result = result * b % m;
+			b = b * b % m;
+			e >>= BigInt(1);
+		}
+		return result;
+	}
+}));
+// node_modules/.pnpm/@sigstore+core@4.0.2/node_modules/@sigstore/core/dist/crypto.js
 var require_crypto = /* @__PURE__ */ __commonJSMin(((exports, module, this$7) => {
 	var __importDefault = this$7 && this$7.__importDefault || function(mod) {
 		return mod && mod.__esModule ? mod : { "default": mod };
@@ -27301,28 +27374,40 @@ var require_crypto = /* @__PURE__ */ __commonJSMin(((exports, module, this$7) =>
 	exports.verify = verify;
 	exports.bufferEqual = bufferEqual;
 	const crypto_1 = __importDefault(__require("crypto"));
+	const ed25519_1 = require_ed25519();
 	function createPublicKey(key, type = "spki") {
+		let keyObject;
 		if (typeof key === "string") {
-			if (key.startsWith("-----")) return crypto_1.default.createPublicKey(key);
-			else return crypto_1.default.createPublicKey({
+			if (key.startsWith("-----")) keyObject = crypto_1.default.createPublicKey(key);
+			else keyObject = crypto_1.default.createPublicKey({
 				key: Buffer.from(key, "base64"),
 				format: "der",
 				type
 			});
-		} else return crypto_1.default.createPublicKey({
+		} else keyObject = crypto_1.default.createPublicKey({
 			key,
 			format: "der",
 			type
 		});
+		if ((0, ed25519_1.isEd25519Key)(keyObject)) (0, ed25519_1.assertValidEd25519Key)(keyObject);
+		return keyObject;
 	}
 	function digest(algorithm, ...data) {
 		const hash = crypto_1.default.createHash(algorithm);
-		for (const d of data) hash.update(d);
+		for (const d of data) if (typeof d === "string" || ArrayBuffer.isView(d)) hash.update(d);
+		else hash.update(new Uint8Array(d));
 		return hash.digest();
 	}
 	function verify(data, key, signature, algorithm) {
 		try {
-			return crypto_1.default.verify(algorithm, data, key, signature);
+			const keyObject = key instanceof crypto_1.default.KeyObject ? key : crypto_1.default.createPublicKey(key);
+			if ((0, ed25519_1.isEd25519Key)(keyObject) && (!(0, ed25519_1.isValidEd25519Key)(keyObject) || !(0, ed25519_1.isValidEd25519Signature)(signature))) return false;
+			let verificationAlgorithm = algorithm;
+			if (verificationAlgorithm === void 0) {
+				const keyType = keyObject.asymmetricKeyType;
+				if (keyType === "ec" || keyType === "rsa") verificationAlgorithm = "sha256";
+			}
+			return crypto_1.default.verify(verificationAlgorithm, data, keyObject, signature);
 		} catch (e) {
 			/* istanbul ignore next */
 			return false;
@@ -27337,7 +27422,7 @@ var require_crypto = /* @__PURE__ */ __commonJSMin(((exports, module, this$7) =>
 		}
 	}
 }));
-// node_modules/.pnpm/@sigstore+core@4.0.1/node_modules/@sigstore/core/dist/dsse.js
+// node_modules/.pnpm/@sigstore+core@4.0.2/node_modules/@sigstore/core/dist/dsse.js
 var require_dsse$3 = /* @__PURE__ */ __commonJSMin(((exports) => {
 	Object.defineProperty(exports, "__esModule", { value: true });
 	exports.preAuthEncoding = preAuthEncoding;
@@ -27352,7 +27437,7 @@ var require_dsse$3 = /* @__PURE__ */ __commonJSMin(((exports) => {
 		]);
 	}
 }));
-// node_modules/.pnpm/@sigstore+core@4.0.1/node_modules/@sigstore/core/dist/encoding.js
+// node_modules/.pnpm/@sigstore+core@4.0.2/node_modules/@sigstore/core/dist/encoding.js
 var require_encoding = /* @__PURE__ */ __commonJSMin(((exports) => {
 	Object.defineProperty(exports, "__esModule", { value: true });
 	exports.base64Encode = base64Encode;
@@ -27366,7 +27451,7 @@ var require_encoding = /* @__PURE__ */ __commonJSMin(((exports) => {
 		return Buffer.from(str, BASE64_ENCODING).toString(UTF8_ENCODING);
 	}
 }));
-// node_modules/.pnpm/@sigstore+core@4.0.1/node_modules/@sigstore/core/dist/json.js
+// node_modules/.pnpm/@sigstore+core@4.0.2/node_modules/@sigstore/core/dist/json.js
 var require_json = /* @__PURE__ */ __commonJSMin(((exports) => {
 	Object.defineProperty(exports, "__esModule", { value: true });
 	exports.canonicalize = canonicalize;
@@ -27397,7 +27482,7 @@ var require_json = /* @__PURE__ */ __commonJSMin(((exports) => {
 		return buffer;
 	}
 }));
-// node_modules/.pnpm/@sigstore+core@4.0.1/node_modules/@sigstore/core/dist/pem.js
+// node_modules/.pnpm/@sigstore+core@4.0.2/node_modules/@sigstore/core/dist/pem.js
 var require_pem = /* @__PURE__ */ __commonJSMin(((exports) => {
 	Object.defineProperty(exports, "__esModule", { value: true });
 	exports.toDER = toDER;
@@ -27421,7 +27506,7 @@ var require_pem = /* @__PURE__ */ __commonJSMin(((exports) => {
 		].join("\n").concat("\n");
 	}
 }));
-// node_modules/.pnpm/@sigstore+core@4.0.1/node_modules/@sigstore/core/dist/oid.js
+// node_modules/.pnpm/@sigstore+core@4.0.2/node_modules/@sigstore/core/dist/oid.js
 var require_oid = /* @__PURE__ */ __commonJSMin(((exports) => {
 	Object.defineProperty(exports, "__esModule", { value: true });
 	exports.SHA2_HASH_ALGOS = exports.RSA_SIGNATURE_ALGOS = exports.ECDSA_SIGNATURE_ALGOS = void 0;
@@ -27443,14 +27528,14 @@ var require_oid = /* @__PURE__ */ __commonJSMin(((exports) => {
 		"2.16.840.1.101.3.4.2.3": "sha512"
 	};
 }));
-// node_modules/.pnpm/@sigstore+core@4.0.1/node_modules/@sigstore/core/dist/rfc3161/error.js
+// node_modules/.pnpm/@sigstore+core@4.0.2/node_modules/@sigstore/core/dist/rfc3161/error.js
 var require_error$1 = /* @__PURE__ */ __commonJSMin(((exports) => {
 	Object.defineProperty(exports, "__esModule", { value: true });
 	exports.RFC3161TimestampVerificationError = void 0;
 	var RFC3161TimestampVerificationError = class extends Error {};
 	exports.RFC3161TimestampVerificationError = RFC3161TimestampVerificationError;
 }));
-// node_modules/.pnpm/@sigstore+core@4.0.1/node_modules/@sigstore/core/dist/rfc3161/tstinfo.js
+// node_modules/.pnpm/@sigstore+core@4.0.2/node_modules/@sigstore/core/dist/rfc3161/tstinfo.js
 var require_tstinfo = /* @__PURE__ */ __commonJSMin(((exports, module, this$6) => {
 	var __createBinding = this$6 && this$6.__createBinding || (Object.create ? (function(o, m, k, k2) {
 		if (k2 === void 0) k2 = k;
@@ -27529,7 +27614,7 @@ var require_tstinfo = /* @__PURE__ */ __commonJSMin(((exports, module, this$6) =
 	};
 	exports.TSTInfo = TSTInfo;
 }));
-// node_modules/.pnpm/@sigstore+core@4.0.1/node_modules/@sigstore/core/dist/rfc3161/timestamp.js
+// node_modules/.pnpm/@sigstore+core@4.0.2/node_modules/@sigstore/core/dist/rfc3161/timestamp.js
 var require_timestamp$1 = /* @__PURE__ */ __commonJSMin(((exports, module, this$5) => {
 	var __createBinding = this$5 && this$5.__createBinding || (Object.create ? (function(o, m, k, k2) {
 		if (k2 === void 0) k2 = k;
@@ -27689,7 +27774,7 @@ var require_timestamp$1 = /* @__PURE__ */ __commonJSMin(((exports, module, this$
 		}
 	};
 }));
-// node_modules/.pnpm/@sigstore+core@4.0.1/node_modules/@sigstore/core/dist/rfc3161/index.js
+// node_modules/.pnpm/@sigstore+core@4.0.2/node_modules/@sigstore/core/dist/rfc3161/index.js
 var require_rfc3161 = /* @__PURE__ */ __commonJSMin(((exports) => {
 	Object.defineProperty(exports, "__esModule", { value: true });
 	exports.RFC3161Timestamp = void 0;
@@ -27701,7 +27786,7 @@ var require_rfc3161 = /* @__PURE__ */ __commonJSMin(((exports) => {
 		}
 	});
 }));
-// node_modules/.pnpm/@sigstore+core@4.0.1/node_modules/@sigstore/core/dist/x509/sct.js
+// node_modules/.pnpm/@sigstore+core@4.0.2/node_modules/@sigstore/core/dist/x509/sct.js
 var require_sct$1 = /* @__PURE__ */ __commonJSMin(((exports, module, this$4) => {
 	var __createBinding = this$4 && this$4.__createBinding || (Object.create ? (function(o, m, k, k2) {
 		if (k2 === void 0) k2 = k;
@@ -27823,7 +27908,7 @@ var require_sct$1 = /* @__PURE__ */ __commonJSMin(((exports, module, this$4) => 
 		}
 	};
 }));
-// node_modules/.pnpm/@sigstore+core@4.0.1/node_modules/@sigstore/core/dist/x509/ext.js
+// node_modules/.pnpm/@sigstore+core@4.0.2/node_modules/@sigstore/core/dist/x509/ext.js
 var require_ext = /* @__PURE__ */ __commonJSMin(((exports) => {
 	Object.defineProperty(exports, "__esModule", { value: true });
 	exports.X509SCTExtension = exports.X509SubjectKeyIDExtension = exports.X509AuthorityKeyIDExtension = exports.X509SubjectAlternativeNameExtension = exports.X509KeyUsageExtension = exports.X509BasicConstraintsExtension = exports.X509Extension = void 0;
@@ -27937,7 +28022,7 @@ var require_ext = /* @__PURE__ */ __commonJSMin(((exports) => {
 	};
 	exports.X509SCTExtension = X509SCTExtension;
 }));
-// node_modules/.pnpm/@sigstore+core@4.0.1/node_modules/@sigstore/core/dist/x509/cert.js
+// node_modules/.pnpm/@sigstore+core@4.0.2/node_modules/@sigstore/core/dist/x509/cert.js
 var require_cert = /* @__PURE__ */ __commonJSMin(((exports, module, this$3) => {
 	var __createBinding = this$3 && this$3.__createBinding || (Object.create ? (function(o, m, k, k2) {
 		if (k2 === void 0) k2 = k;
@@ -28130,7 +28215,7 @@ var require_cert = /* @__PURE__ */ __commonJSMin(((exports, module, this$3) => {
 		}
 	};
 }));
-// node_modules/.pnpm/@sigstore+core@4.0.1/node_modules/@sigstore/core/dist/x509/index.js
+// node_modules/.pnpm/@sigstore+core@4.0.2/node_modules/@sigstore/core/dist/x509/index.js
 var require_x509 = /* @__PURE__ */ __commonJSMin(((exports) => {
 	Object.defineProperty(exports, "__esModule", { value: true });
 	exports.X509SCTExtension = exports.X509Certificate = exports.EXTENSION_OID_SCT = void 0;
@@ -28155,7 +28240,7 @@ var require_x509 = /* @__PURE__ */ __commonJSMin(((exports) => {
 		}
 	});
 }));
-// node_modules/.pnpm/@sigstore+core@4.0.1/node_modules/@sigstore/core/dist/index.js
+// node_modules/.pnpm/@sigstore+core@4.0.2/node_modules/@sigstore/core/dist/index.js
 var require_dist$1 = /* @__PURE__ */ __commonJSMin(((exports, module, this$2) => {
 	var __createBinding = this$2 && this$2.__createBinding || (Object.create ? (function(o, m, k, k2) {
 		if (k2 === void 0) k2 = k;
@@ -28246,7 +28331,7 @@ var require_dist$1 = /* @__PURE__ */ __commonJSMin(((exports, module, this$2) =>
 		}
 	});
 }));
-// node_modules/.pnpm/@sigstore+verify@4.1.3/node_modules/@sigstore/verify/dist/bundle/dsse.js
+// node_modules/.pnpm/@sigstore+verify@4.1.5/node_modules/@sigstore/verify/dist/bundle/dsse.js
 var require_dsse$2 = /* @__PURE__ */ __commonJSMin(((exports) => {
 	Object.defineProperty(exports, "__esModule", { value: true });
 	exports.DSSESignatureContent = void 0;
@@ -28277,7 +28362,7 @@ var require_dsse$2 = /* @__PURE__ */ __commonJSMin(((exports) => {
 	};
 	exports.DSSESignatureContent = DSSESignatureContent;
 }));
-// node_modules/.pnpm/@sigstore+verify@4.1.3/node_modules/@sigstore/verify/dist/bundle/message.js
+// node_modules/.pnpm/@sigstore+verify@4.1.5/node_modules/@sigstore/verify/dist/bundle/message.js
 var require_message = /* @__PURE__ */ __commonJSMin(((exports) => {
 	Object.defineProperty(exports, "__esModule", { value: true });
 	exports.MessageSignatureContent = void 0;
@@ -28313,12 +28398,16 @@ var require_message = /* @__PURE__ */ __commonJSMin(((exports) => {
 			return this.compareDigest(digest);
 		}
 		verifySignature(key) {
+			if (key.asymmetricKeyType === "ed25519") {
+				if (!this.artifact) return false;
+				return core_1.crypto.verify(this.artifact, key, this.signature);
+			}
 			return core_1.crypto.verify(this.artifact, key, this.signature, this.hashAlgorithm);
 		}
 	};
 	exports.MessageSignatureContent = MessageSignatureContent;
 }));
-// node_modules/.pnpm/@sigstore+verify@4.1.3/node_modules/@sigstore/verify/dist/bundle/index.js
+// node_modules/.pnpm/@sigstore+verify@4.1.5/node_modules/@sigstore/verify/dist/bundle/index.js
 var require_bundle = /* @__PURE__ */ __commonJSMin(((exports) => {
 	Object.defineProperty(exports, "__esModule", { value: true });
 	exports.toSignedEntity = toSignedEntity;
@@ -28367,7 +28456,7 @@ var require_bundle = /* @__PURE__ */ __commonJSMin(((exports) => {
 		}
 	}
 }));
-// node_modules/.pnpm/@sigstore+verify@4.1.3/node_modules/@sigstore/verify/dist/error.js
+// node_modules/.pnpm/@sigstore+verify@4.1.5/node_modules/@sigstore/verify/dist/error.js
 var require_error = /* @__PURE__ */ __commonJSMin(((exports) => {
 	Object.defineProperty(exports, "__esModule", { value: true });
 	exports.PolicyError = exports.VerificationError = void 0;
@@ -28386,7 +28475,7 @@ var require_error = /* @__PURE__ */ __commonJSMin(((exports) => {
 	var PolicyError = class extends BaseError {};
 	exports.PolicyError = PolicyError;
 }));
-// node_modules/.pnpm/@sigstore+verify@4.1.3/node_modules/@sigstore/verify/dist/trust/filter.js
+// node_modules/.pnpm/@sigstore+verify@4.1.5/node_modules/@sigstore/verify/dist/trust/filter.js
 var require_filter = /* @__PURE__ */ __commonJSMin(((exports) => {
 	Object.defineProperty(exports, "__esModule", { value: true });
 	exports.filterCertAuthorities = filterCertAuthorities;
@@ -28403,7 +28492,7 @@ var require_filter = /* @__PURE__ */ __commonJSMin(((exports) => {
 		});
 	}
 }));
-// node_modules/.pnpm/@sigstore+verify@4.1.3/node_modules/@sigstore/verify/dist/trust/index.js
+// node_modules/.pnpm/@sigstore+verify@4.1.5/node_modules/@sigstore/verify/dist/trust/index.js
 var require_trust = /* @__PURE__ */ __commonJSMin(((exports) => {
 	Object.defineProperty(exports, "__esModule", { value: true });
 	exports.filterTLogAuthorities = exports.filterCertAuthorities = void 0;
@@ -28453,6 +28542,7 @@ var require_trust = /* @__PURE__ */ __commonJSMin(((exports) => {
 	function createCertAuthority(ca) {
 		/* istanbul ignore next */
 		return {
+			uri: ca.uri,
 			certChain: ca.certChain.certificates.map((cert) => {
 				return core_1.X509Certificate.parse(Buffer.from(cert.rawBytes));
 			}),
@@ -28479,21 +28569,44 @@ var require_trust = /* @__PURE__ */ __commonJSMin(((exports) => {
 		};
 	}
 }));
-// node_modules/.pnpm/@sigstore+verify@4.1.3/node_modules/@sigstore/verify/dist/key/certificate.js
+// node_modules/.pnpm/@sigstore+verify@4.1.5/node_modules/@sigstore/verify/dist/key/certificate.js
 var require_certificate = /* @__PURE__ */ __commonJSMin(((exports) => {
 	Object.defineProperty(exports, "__esModule", { value: true });
 	exports.CertificateChainVerifier = void 0;
+	exports.verifySigningCertificateProfile = verifySigningCertificateProfile;
 	exports.verifyCertificateChain = verifyCertificateChain;
+	const core_1 = require_dist$1();
 	const error_1 = require_error();
 	const trust_1 = require_trust();
-	function verifyCertificateChain(timestamp, leaf, certificateAuthorities) {
+	const EXTENSION_OID_EXTENDED_KEY_USAGE = "2.5.29.37";
+	const EKU_OID_CODE_SIGNING = "1.3.6.1.5.5.7.3.3";
+	const SUPPORTED_CRITICAL_EXTENSIONS = /* @__PURE__ */ new Set([
+		"2.5.29.14",
+		"2.5.29.15",
+		"2.5.29.17",
+		"2.5.29.19",
+		EXTENSION_OID_EXTENDED_KEY_USAGE,
+		core_1.EXTENSION_OID_SCT
+	]);
+	function verifySigningCertificateProfile(leaf) {
+		if (!leaf.extKeyUsage?.digitalSignature) throw new error_1.VerificationError({
+			code: "CERTIFICATE_ERROR",
+			message: "signing certificate is missing digitalSignature key usage"
+		});
+		if (!(leaf.extension(EXTENSION_OID_EXTENDED_KEY_USAGE)?.valueObj.subs[0]?.subs || []).map((sub) => sub.toOID()).includes(EKU_OID_CODE_SIGNING)) throw new error_1.VerificationError({
+			code: "CERTIFICATE_ERROR",
+			message: "signing certificate is missing codeSigning extended key usage"
+		});
+	}
+	function verifyCertificateChain(timestamp, leaf, certificateAuthorities, purpose) {
 		const cas = (0, trust_1.filterCertAuthorities)(certificateAuthorities, timestamp);
 		let error;
 		for (const ca of cas) try {
 			return new CertificateChainVerifier({
 				trustedCerts: ca.certChain,
 				untrustedCert: leaf,
-				timestamp
+				timestamp,
+				purpose
 			}).verify();
 		} catch (err) {
 			error = err;
@@ -28509,11 +28622,13 @@ var require_certificate = /* @__PURE__ */ __commonJSMin(((exports) => {
 		trustedCerts;
 		localCerts;
 		timestamp;
+		purpose;
 		constructor(opts) {
 			this.untrustedCert = opts.untrustedCert;
 			this.trustedCerts = opts.trustedCerts;
 			this.localCerts = dedupeCertificates([...opts.trustedCerts, opts.untrustedCert]);
 			this.timestamp = opts.timestamp;
+			this.purpose = opts.purpose;
 		}
 		verify() {
 			const certificatePath = this.sort();
@@ -28585,6 +28700,59 @@ var require_certificate = /* @__PURE__ */ __commonJSMin(((exports) => {
 				code: "CERTIFICATE_ERROR",
 				message: "certificate chain must contain at least one certificate"
 			});
+			const requiredEKU = this.purpose === "timestamping" ? "1.3.6.1.5.5.7.3.8" : this.purpose === "code-signing" ? EKU_OID_CODE_SIGNING : void 0;
+			for (const [index, cert] of path.entries()) {
+				const seen = /* @__PURE__ */ new Set();
+				for (const extension of cert.extensions) {
+					if (extension.subs.length !== 2 && extension.subs.length !== 3 || !extension.subs[extension.subs.length - 1].tag.isOctetString()) throw new error_1.VerificationError({
+						code: "CERTIFICATE_ERROR",
+						message: "invalid certificate extension"
+					});
+					const oid = extension.subs[0].toOID();
+					if (seen.has(oid)) throw new error_1.VerificationError({
+						code: "CERTIFICATE_ERROR",
+						message: `duplicate certificate extension: ${oid}`
+					});
+					seen.add(oid);
+					if (extension.subs.length === 3 && extension.subs[1].toBoolean() && !SUPPORTED_CRITICAL_EXTENSIONS.has(oid)) throw new error_1.VerificationError({
+						code: "CERTIFICATE_ERROR",
+						message: `unsupported critical certificate extension: ${oid}`
+					});
+				}
+				const eku = cert.extension(EXTENSION_OID_EXTENDED_KEY_USAGE);
+				if (eku) {
+					if (!requiredEKU && eku.critical) throw new error_1.VerificationError({
+						code: "CERTIFICATE_ERROR",
+						message: "cannot verify critical extended key usage without a purpose"
+					});
+					const sequence = eku.valueObj.subs[0];
+					if (!sequence || !sequence.tag.isUniversal() || sequence.tag.number !== 16 || sequence.subs.length === 0) throw new error_1.VerificationError({
+						code: "CERTIFICATE_ERROR",
+						message: "invalid extended key usage"
+					});
+					const usages = sequence.subs.map((usage) => usage.toOID());
+					if (requiredEKU && !usages.includes(requiredEKU) && !usages.includes("2.5.29.37.0")) throw new error_1.VerificationError({
+						code: "CERTIFICATE_ERROR",
+						message: "certificate extended key usage does not permit this purpose"
+					});
+					if (index === 0 && this.purpose === "timestamping" && (!eku.critical || usages.length !== 1 || usages[0] !== requiredEKU)) throw new error_1.VerificationError({
+						code: "CERTIFICATE_ERROR",
+						message: "invalid timestamping extended key usage"
+					});
+				} else if (index === 0 && this.purpose === "timestamping") throw new error_1.VerificationError({
+					code: "CERTIFICATE_ERROR",
+					message: "missing timestamping extended key usage"
+				});
+			}
+			const leafKeyUsage = path[0].extKeyUsage;
+			if (this.purpose && leafKeyUsage && !leafKeyUsage.digitalSignature && !(this.purpose === "timestamping" && leafKeyUsage.valueObj.subs[0].toBitString()[1] === 1)) throw new error_1.VerificationError({
+				code: "CERTIFICATE_ERROR",
+				message: "certificate key usage does not permit digital signatures"
+			});
+			if (path.length > 1 && path[0].extBasicConstraints?.isCA) throw new error_1.VerificationError({
+				code: "CERTIFICATE_ERROR",
+				message: "leaf certificate must not be a CA"
+			});
 			if (!path.slice(1).every((cert) => cert.isCA)) throw new error_1.VerificationError({
 				code: "CERTIFICATE_ERROR",
 				message: "intermediate certificate is not a CA"
@@ -28616,7 +28784,7 @@ var require_certificate = /* @__PURE__ */ __commonJSMin(((exports) => {
 		return certs;
 	}
 }));
-// node_modules/.pnpm/@sigstore+verify@4.1.3/node_modules/@sigstore/verify/dist/key/sct.js
+// node_modules/.pnpm/@sigstore+verify@4.1.5/node_modules/@sigstore/verify/dist/key/sct.js
 var require_sct = /* @__PURE__ */ __commonJSMin(((exports) => {
 	Object.defineProperty(exports, "__esModule", { value: true });
 	exports.verifySCTs = verifySCTs;
@@ -28655,8 +28823,8 @@ var require_sct = /* @__PURE__ */ __commonJSMin(((exports) => {
 		});
 	}
 }));
-// node_modules/.pnpm/@sigstore+verify@4.1.3/node_modules/@sigstore/verify/dist/key/index.js
-var require_key = /* @__PURE__ */ __commonJSMin(((exports) => {
+// node_modules/.pnpm/@sigstore+verify@4.1.5/node_modules/@sigstore/verify/dist/key/index.js
+var require_key$1 = /* @__PURE__ */ __commonJSMin(((exports) => {
 	Object.defineProperty(exports, "__esModule", { value: true });
 	exports.verifyPublicKey = verifyPublicKey;
 	exports.verifyCertificate = verifyCertificate;
@@ -28677,9 +28845,10 @@ var require_key = /* @__PURE__ */ __commonJSMin(((exports) => {
 		return { key: key.publicKey };
 	}
 	function verifyCertificate(leaf, timestamps, trustMaterial) {
+		(0, certificate_1.verifySigningCertificateProfile)(leaf);
 		let path = [];
 		timestamps.forEach((timestamp) => {
-			path = (0, certificate_1.verifyCertificateChain)(timestamp, leaf, trustMaterial.certificateAuthorities);
+			path = (0, certificate_1.verifyCertificateChain)(timestamp, leaf, trustMaterial.certificateAuthorities, "code-signing");
 		});
 		return {
 			scts: (0, sct_1.verifySCTs)(path[0], path[1], trustMaterial.ctlogs),
@@ -28709,7 +28878,7 @@ var require_key = /* @__PURE__ */ __commonJSMin(((exports) => {
 		};
 	}
 }));
-// node_modules/.pnpm/@sigstore+verify@4.1.3/node_modules/@sigstore/verify/dist/policy.js
+// node_modules/.pnpm/@sigstore+verify@4.1.5/node_modules/@sigstore/verify/dist/policy.js
 var require_policy = /* @__PURE__ */ __commonJSMin(((exports) => {
 	Object.defineProperty(exports, "__esModule", { value: true });
 	exports.verifySubjectAlternativeName = verifySubjectAlternativeName;
@@ -28730,7 +28899,7 @@ var require_policy = /* @__PURE__ */ __commonJSMin(((exports) => {
 		});
 	}
 	function verifyOIDs(policyOIDs, signerOIDs = []) {
-		for (const policyOID of policyOIDs) if (!signerOIDs.find((signerOID) => oidEquals(policyOID.oid?.id, signerOID.oid?.id) && policyOID.value.equals(signerOID.value))) {
+		for (const policyOID of policyOIDs) if (!signerOIDs.find((signerOID) => oidEquals(policyOID.oid?.id, signerOID.oid?.id) && (policyOID.value.equals(signerOID.value) || isFulcioV2OID(policyOID.oid?.id) && encodeUTF8String(policyOID.value).equals(signerOID.value)))) {
 			const oid = policyOID.oid?.id.join(".") ?? "<unknown>";
 			throw new error_1.PolicyError({
 				code: "UNTRUSTED_SIGNER_ERROR",
@@ -28738,12 +28907,39 @@ var require_policy = /* @__PURE__ */ __commonJSMin(((exports) => {
 			});
 		}
 	}
+	function isFulcioV2OID(oid) {
+		const prefix = [
+			1,
+			3,
+			6,
+			1,
+			4,
+			1,
+			57264,
+			1
+		];
+		return oid !== void 0 && oid.length === prefix.length + 1 && prefix.every((part, index) => oid[index] === part) && oid[8] >= 8 && oid[8] <= 22;
+	}
+	function encodeUTF8String(value) {
+		let length = value.length;
+		const lengthBytes = [];
+		while (length > 0) {
+			lengthBytes.unshift(length & 255);
+			length = Math.floor(length / 256);
+		}
+		const encodedLength = value.length < 128 ? Buffer.from([value.length]) : Buffer.from([128 | lengthBytes.length, ...lengthBytes]);
+		return Buffer.concat([
+			Buffer.from([12]),
+			encodedLength,
+			value
+		]);
+	}
 	function oidEquals(a, b) {
 		if (a === void 0 || b === void 0) return false;
 		return a.length === b.length && a.every((v, i) => v === b[i]);
 	}
 }));
-// node_modules/.pnpm/@sigstore+verify@4.1.3/node_modules/@sigstore/verify/dist/timestamp/tsa.js
+// node_modules/.pnpm/@sigstore+verify@4.1.5/node_modules/@sigstore/verify/dist/timestamp/tsa.js
 var require_tsa = /* @__PURE__ */ __commonJSMin(((exports) => {
 	Object.defineProperty(exports, "__esModule", { value: true });
 	exports.verifyRFC3161Timestamp = verifyRFC3161Timestamp;
@@ -28758,17 +28954,19 @@ var require_tsa = /* @__PURE__ */ __commonJSMin(((exports) => {
 			serialNumber: timestamp.signerSerialNumber,
 			issuer: timestamp.signerIssuer
 		});
-		if (!timestampAuthorities.some((ca) => {
+		const verified = timestampAuthorities.find((ca) => {
 			try {
 				verifyTimestampForCA(timestamp, data, ca);
 				return true;
 			} catch (e) {
 				return false;
 			}
-		})) throw new error_1.VerificationError({
+		});
+		if (!verified) throw new error_1.VerificationError({
 			code: "TIMESTAMP_ERROR",
 			message: "timestamp could not be verified"
 		});
+		return verified;
 	}
 	function verifyTimestampForCA(timestamp, data, ca) {
 		const [leaf, ...cas] = ca.certChain;
@@ -28778,7 +28976,8 @@ var require_tsa = /* @__PURE__ */ __commonJSMin(((exports) => {
 			new certificate_1.CertificateChainVerifier({
 				untrustedCert: leaf,
 				trustedCerts: cas,
-				timestamp: signingTime
+				timestamp: signingTime,
+				purpose: "timestamping"
 			}).verify();
 		} catch (e) {
 			throw new error_1.VerificationError({
@@ -28792,17 +28991,16 @@ var require_tsa = /* @__PURE__ */ __commonJSMin(((exports) => {
 		return timestampAuthorities.filter((ca) => ca.certChain.length > 0 && core_1.crypto.bufferEqual(ca.certChain[0].serialNumber, criteria.serialNumber) && core_1.crypto.bufferEqual(ca.certChain[0].issuer, criteria.issuer));
 	}
 }));
-// node_modules/.pnpm/@sigstore+verify@4.1.3/node_modules/@sigstore/verify/dist/timestamp/index.js
+// node_modules/.pnpm/@sigstore+verify@4.1.5/node_modules/@sigstore/verify/dist/timestamp/index.js
 var require_timestamp = /* @__PURE__ */ __commonJSMin(((exports) => {
 	Object.defineProperty(exports, "__esModule", { value: true });
 	exports.getTSATimestamp = getTSATimestamp;
 	exports.getTLogTimestamp = getTLogTimestamp;
 	const tsa_1 = require_tsa();
 	function getTSATimestamp(timestamp, data, timestampAuthorities) {
-		(0, tsa_1.verifyRFC3161Timestamp)(timestamp, data, timestampAuthorities);
 		return {
 			type: "timestamp-authority",
-			logID: timestamp.signerSerialNumber,
+			uri: (0, tsa_1.verifyRFC3161Timestamp)(timestamp, data, timestampAuthorities).uri || "",
 			timestamp: timestamp.signingTime
 		};
 	}
@@ -29043,38 +29241,89 @@ var require_v2 = /* @__PURE__ */ __commonJSMin(((exports, module, this$1) => {
 	__exportStar(require_hashedrekord$1(), exports);
 	__exportStar(require_verifier$1(), exports);
 }));
-// node_modules/.pnpm/@sigstore+verify@4.1.3/node_modules/@sigstore/verify/dist/tlog/dsse.js
+// node_modules/.pnpm/@sigstore+verify@4.1.5/node_modules/@sigstore/verify/dist/tlog/key.js
+var require_key = /* @__PURE__ */ __commonJSMin(((exports) => {
+	Object.defineProperty(exports, "__esModule", { value: true });
+	exports.verifyTLogKey = verifyTLogKey;
+	exports.rekorV1KeyToDER = rekorV1KeyToDER;
+	exports.rekorV2VerifierToDER = rekorV2VerifierToDER;
+	const core_1 = require_dist$1();
+	const error_1 = require_error();
+	const PEM_BLOCK = /[\r\n]*-----BEGIN ([A-Z0-9 ]+)-----\r?\n((?:[A-Za-z0-9+/=]+\r?\n)+)-----END \1-----/y;
+	const CERTIFICATE = "CERTIFICATE";
+	function verifyTLogKey(entryKey, signingKey) {
+		if (!entryKey || !compareKey(entryKey, signingKey)) throw new error_1.VerificationError({
+			code: "TLOG_BODY_ERROR",
+			message: "key mismatch"
+		});
+	}
+	function compareKey(entryKey, signingKey) {
+		switch (signingKey.$case) {
+			case "certificate": return core_1.crypto.bufferEqual(entryKey, signingKey.certificate.root.toDER());
+			case "public-key": try {
+				return core_1.crypto.createPublicKey(entryKey).equals(signingKey.key);
+			} catch {
+				return false;
+			}
+		}
+	}
+	function rekorV1KeyToDER(value) {
+		if (!value) return;
+		const text = Buffer.from(value, "base64").toString("utf8").trimEnd();
+		const blocks = [];
+		PEM_BLOCK.lastIndex = 0;
+		while (PEM_BLOCK.lastIndex < text.length) {
+			const match = PEM_BLOCK.exec(text);
+			if (!match) return;
+			blocks.push({
+				type: match[1],
+				der: Buffer.from(match[2].replace(/\s/g, ""), "base64")
+			});
+		}
+		if (blocks.length === 0 || blocks.length > 1 && blocks.some((b) => b.type !== CERTIFICATE)) return;
+		return blocks[0].der;
+	}
+	function rekorV2VerifierToDER(verifier) {
+		switch (verifier?.verifier?.$case) {
+			case "publicKey": return verifier.verifier.publicKey.rawBytes;
+			case "x509Certificate": return verifier.verifier.x509Certificate.rawBytes;
+			default: return;
+		}
+	}
+}));
+// node_modules/.pnpm/@sigstore+verify@4.1.5/node_modules/@sigstore/verify/dist/tlog/dsse.js
 var require_dsse = /* @__PURE__ */ __commonJSMin(((exports) => {
 	Object.defineProperty(exports, "__esModule", { value: true });
 	exports.DSSE_API_VERSION_V1 = void 0;
 	exports.verifyDSSETLogBody = verifyDSSETLogBody;
 	exports.verifyDSSETLogBodyV2 = verifyDSSETLogBodyV2;
 	const error_1 = require_error();
+	const key_1 = require_key();
 	exports.DSSE_API_VERSION_V1 = "0.0.1";
-	function verifyDSSETLogBody(tlogEntry, content) {
+	function verifyDSSETLogBody(tlogEntry, content, signingKey) {
 		switch (tlogEntry.apiVersion) {
-			case exports.DSSE_API_VERSION_V1: return verifyDSSE001TLogBody(tlogEntry, content);
+			case exports.DSSE_API_VERSION_V1: return verifyDSSE001TLogBody(tlogEntry, content, signingKey);
 			default: throw new error_1.VerificationError({
 				code: "TLOG_BODY_ERROR",
 				message: `unsupported dsse version: ${tlogEntry.apiVersion}`
 			});
 		}
 	}
-	function verifyDSSETLogBodyV2(tlogEntry, content) {
+	function verifyDSSETLogBodyV2(tlogEntry, content, signingKey) {
 		const spec = tlogEntry.spec?.spec;
 		if (!spec) throw new error_1.VerificationError({
 			code: "TLOG_BODY_ERROR",
 			message: `missing dsse spec`
 		});
 		switch (spec.$case) {
-			case "dsseV002": return verifyDSSE002TLogBody(spec.dsseV002, content);
+			case "dsseV002": return verifyDSSE002TLogBody(spec.dsseV002, content, signingKey);
 			default: throw new error_1.VerificationError({
 				code: "TLOG_BODY_ERROR",
 				message: `unsupported version: ${spec.$case}`
 			});
 		}
 	}
-	function verifyDSSE001TLogBody(tlogEntry, content) {
+	function verifyDSSE001TLogBody(tlogEntry, content, signingKey) {
 		if (tlogEntry.spec.signatures?.length !== 1) throw new error_1.VerificationError({
 			code: "TLOG_BODY_ERROR",
 			message: "signature count mismatch"
@@ -29089,8 +29338,9 @@ var require_dsse = /* @__PURE__ */ __commonJSMin(((exports) => {
 			code: "TLOG_BODY_ERROR",
 			message: "DSSE payload hash mismatch"
 		});
+		(0, key_1.verifyTLogKey)((0, key_1.rekorV1KeyToDER)(tlogEntry.spec.signatures[0].verifier), signingKey);
 	}
-	function verifyDSSE002TLogBody(spec, content) {
+	function verifyDSSE002TLogBody(spec, content, signingKey) {
 		if (spec.signatures?.length !== 1) throw new error_1.VerificationError({
 			code: "TLOG_BODY_ERROR",
 			message: "signature count mismatch"
@@ -29105,40 +29355,42 @@ var require_dsse = /* @__PURE__ */ __commonJSMin(((exports) => {
 			code: "TLOG_BODY_ERROR",
 			message: "DSSE payload hash mismatch"
 		});
+		(0, key_1.verifyTLogKey)((0, key_1.rekorV2VerifierToDER)(spec.signatures[0].verifier), signingKey);
 	}
 }));
-// node_modules/.pnpm/@sigstore+verify@4.1.3/node_modules/@sigstore/verify/dist/tlog/hashedrekord.js
+// node_modules/.pnpm/@sigstore+verify@4.1.5/node_modules/@sigstore/verify/dist/tlog/hashedrekord.js
 var require_hashedrekord = /* @__PURE__ */ __commonJSMin(((exports) => {
 	Object.defineProperty(exports, "__esModule", { value: true });
 	exports.HASHEDREKORD_API_VERSION_V1 = void 0;
 	exports.verifyHashedRekordTLogBody = verifyHashedRekordTLogBody;
 	exports.verifyHashedRekordTLogBodyV2 = verifyHashedRekordTLogBodyV2;
 	const error_1 = require_error();
+	const key_1 = require_key();
 	exports.HASHEDREKORD_API_VERSION_V1 = "0.0.1";
-	function verifyHashedRekordTLogBody(tlogEntry, content) {
+	function verifyHashedRekordTLogBody(tlogEntry, content, signingKey) {
 		switch (tlogEntry.apiVersion) {
-			case exports.HASHEDREKORD_API_VERSION_V1: return verifyHashedrekord001TLogBody(tlogEntry, content);
+			case exports.HASHEDREKORD_API_VERSION_V1: return verifyHashedrekord001TLogBody(tlogEntry, content, signingKey);
 			default: throw new error_1.VerificationError({
 				code: "TLOG_BODY_ERROR",
 				message: `unsupported hashedrekord version: ${tlogEntry.apiVersion}`
 			});
 		}
 	}
-	function verifyHashedRekordTLogBodyV2(tlogEntry, content) {
+	function verifyHashedRekordTLogBodyV2(tlogEntry, content, signingKey) {
 		const spec = tlogEntry.spec?.spec;
 		if (!spec) throw new error_1.VerificationError({
 			code: "TLOG_BODY_ERROR",
 			message: `missing dsse spec`
 		});
 		switch (spec.$case) {
-			case "hashedRekordV002": return verifyHashedrekord002TLogBody(spec.hashedRekordV002, content);
+			case "hashedRekordV002": return verifyHashedrekord002TLogBody(spec.hashedRekordV002, content, signingKey);
 			default: throw new error_1.VerificationError({
 				code: "TLOG_BODY_ERROR",
 				message: `unsupported version: ${spec.$case}`
 			});
 		}
 	}
-	function verifyHashedrekord001TLogBody(tlogEntry, content) {
+	function verifyHashedrekord001TLogBody(tlogEntry, content, signingKey) {
 		const tlogSig = tlogEntry.spec.signature.content || "";
 		if (!content.compareSignature(Buffer.from(tlogSig, "base64"))) throw new error_1.VerificationError({
 			code: "TLOG_BODY_ERROR",
@@ -29149,8 +29401,9 @@ var require_hashedrekord = /* @__PURE__ */ __commonJSMin(((exports) => {
 			code: "TLOG_BODY_ERROR",
 			message: "digest mismatch"
 		});
+		(0, key_1.verifyTLogKey)((0, key_1.rekorV1KeyToDER)(tlogEntry.spec.signature.publicKey?.content), signingKey);
 	}
-	function verifyHashedrekord002TLogBody(spec, content) {
+	function verifyHashedrekord002TLogBody(spec, content, signingKey) {
 		const tlogSig = spec.signature?.content || Buffer.from("");
 		if (!content.compareSignature(tlogSig)) throw new error_1.VerificationError({
 			code: "TLOG_BODY_ERROR",
@@ -29161,23 +29414,25 @@ var require_hashedrekord = /* @__PURE__ */ __commonJSMin(((exports) => {
 			code: "TLOG_BODY_ERROR",
 			message: "digest mismatch"
 		});
+		(0, key_1.verifyTLogKey)((0, key_1.rekorV2VerifierToDER)(spec.signature?.verifier), signingKey);
 	}
 }));
-// node_modules/.pnpm/@sigstore+verify@4.1.3/node_modules/@sigstore/verify/dist/tlog/intoto.js
+// node_modules/.pnpm/@sigstore+verify@4.1.5/node_modules/@sigstore/verify/dist/tlog/intoto.js
 var require_intoto = /* @__PURE__ */ __commonJSMin(((exports) => {
 	Object.defineProperty(exports, "__esModule", { value: true });
 	exports.verifyIntotoTLogBody = verifyIntotoTLogBody;
 	const error_1 = require_error();
-	function verifyIntotoTLogBody(tlogEntry, content) {
+	const key_1 = require_key();
+	function verifyIntotoTLogBody(tlogEntry, content, signingKey) {
 		switch (tlogEntry.apiVersion) {
-			case "0.0.2": return verifyIntoto002TLogBody(tlogEntry, content);
+			case "0.0.2": return verifyIntoto002TLogBody(tlogEntry, content, signingKey);
 			default: throw new error_1.VerificationError({
 				code: "TLOG_BODY_ERROR",
 				message: `unsupported intoto version: ${tlogEntry.apiVersion}`
 			});
 		}
 	}
-	function verifyIntoto002TLogBody(tlogEntry, content) {
+	function verifyIntoto002TLogBody(tlogEntry, content, signingKey) {
 		if (tlogEntry.spec.content.envelope.signatures?.length !== 1) throw new error_1.VerificationError({
 			code: "TLOG_BODY_ERROR",
 			message: "signature count mismatch"
@@ -29192,12 +29447,13 @@ var require_intoto = /* @__PURE__ */ __commonJSMin(((exports) => {
 			code: "TLOG_BODY_ERROR",
 			message: "DSSE payload hash mismatch"
 		});
+		(0, key_1.verifyTLogKey)((0, key_1.rekorV1KeyToDER)(tlogEntry.spec.content.envelope.signatures[0].publicKey), signingKey);
 	}
 	function base64Decode(str) {
 		return Buffer.from(str, "base64").toString("utf-8");
 	}
 }));
-// node_modules/.pnpm/@sigstore+verify@4.1.3/node_modules/@sigstore/verify/dist/tlog/checkpoint.js
+// node_modules/.pnpm/@sigstore+verify@4.1.5/node_modules/@sigstore/verify/dist/tlog/checkpoint.js
 var require_checkpoint = /* @__PURE__ */ __commonJSMin(((exports) => {
 	Object.defineProperty(exports, "__esModule", { value: true });
 	exports.LogCheckpoint = void 0;
@@ -29206,6 +29462,7 @@ var require_checkpoint = /* @__PURE__ */ __commonJSMin(((exports) => {
 	const error_1 = require_error();
 	const CHECKPOINT_SEPARATOR = "\n\n";
 	const SIGNATURE_REGEX = /\u2014 (\S+) (\S+)\n/g;
+	const MAX_CHECKPOINT_SIGNATURES = 100;
 	function verifyCheckpoint(entry, tlogs) {
 		const inclusionProof = entry.inclusionProof;
 		const signedNote = SignedNote.fromString(inclusionProof.checkpoint.envelope);
@@ -29218,11 +29475,14 @@ var require_checkpoint = /* @__PURE__ */ __commonJSMin(((exports) => {
 	}
 	function verifySignedNote(signedNote, tlogs) {
 		const data = Buffer.from(signedNote.note, "utf-8");
-		return signedNote.signatures.some((signature) => {
+		const checked = /* @__PURE__ */ new Set();
+		for (const signature of signedNote.signatures) {
 			const tlog = tlogs.find((tlog) => core_1.crypto.bufferEqual(tlog.logID.subarray(0, 4), signature.keyHint) && tlog.baseURL.includes(signature.name));
-			if (!tlog) return false;
-			return core_1.crypto.verify(data, tlog.publicKey, signature.signature);
-		});
+			if (!tlog || checked.has(tlog)) continue;
+			if (!core_1.crypto.verify(data, tlog.publicKey, signature.signature)) return false;
+			checked.add(tlog);
+		}
+		return checked.size > 0;
 	}
 	var SignedNote = class SignedNote {
 		note;
@@ -29238,20 +29498,24 @@ var require_checkpoint = /* @__PURE__ */ __commonJSMin(((exports) => {
 			});
 			const split = envelope.indexOf(CHECKPOINT_SEPARATOR);
 			const header = envelope.slice(0, split + 1);
-			const matches = envelope.slice(split + 2).matchAll(SIGNATURE_REGEX);
-			const signatures = Array.from(matches, (match) => {
-				const [, name, signature] = match;
+			const data = envelope.slice(split + 2);
+			const signatures = [];
+			for (const [, name, signature] of data.matchAll(SIGNATURE_REGEX)) {
+				if (signatures.length >= MAX_CHECKPOINT_SIGNATURES) throw new error_1.VerificationError({
+					code: "TLOG_INCLUSION_PROOF_ERROR",
+					message: "too many checkpoint signatures"
+				});
 				const sigBytes = Buffer.from(signature, "base64");
 				if (sigBytes.length < 5) throw new error_1.VerificationError({
 					code: "TLOG_INCLUSION_PROOF_ERROR",
 					message: "malformed checkpoint signature"
 				});
-				return {
+				signatures.push({
 					name,
 					keyHint: sigBytes.subarray(0, 4),
 					signature: sigBytes.subarray(4)
-				};
-			});
+				});
+			}
 			if (signatures.length === 0) throw new error_1.VerificationError({
 				code: "TLOG_INCLUSION_PROOF_ERROR",
 				message: "no signatures found in checkpoint"
@@ -29293,7 +29557,7 @@ var require_checkpoint = /* @__PURE__ */ __commonJSMin(((exports) => {
 	};
 	exports.LogCheckpoint = LogCheckpoint;
 }));
-// node_modules/.pnpm/@sigstore+verify@4.1.3/node_modules/@sigstore/verify/dist/tlog/merkle.js
+// node_modules/.pnpm/@sigstore+verify@4.1.5/node_modules/@sigstore/verify/dist/tlog/merkle.js
 var require_merkle = /* @__PURE__ */ __commonJSMin(((exports) => {
 	Object.defineProperty(exports, "__esModule", { value: true });
 	exports.verifyMerkleInclusion = verifyMerkleInclusion;
@@ -29363,7 +29627,7 @@ var require_merkle = /* @__PURE__ */ __commonJSMin(((exports) => {
 		return core_1.crypto.digest("sha256", RFC6962_LEAF_HASH_PREFIX, leaf);
 	}
 }));
-// node_modules/.pnpm/@sigstore+verify@4.1.3/node_modules/@sigstore/verify/dist/tlog/set.js
+// node_modules/.pnpm/@sigstore+verify@4.1.5/node_modules/@sigstore/verify/dist/tlog/set.js
 var require_set = /* @__PURE__ */ __commonJSMin(((exports) => {
 	Object.defineProperty(exports, "__esModule", { value: true });
 	exports.verifyTLogSET = verifyTLogSET;
@@ -29394,7 +29658,7 @@ var require_set = /* @__PURE__ */ __commonJSMin(((exports) => {
 		};
 	}
 }));
-// node_modules/.pnpm/@sigstore+verify@4.1.3/node_modules/@sigstore/verify/dist/tlog/index.js
+// node_modules/.pnpm/@sigstore+verify@4.1.5/node_modules/@sigstore/verify/dist/tlog/index.js
 var require_tlog = /* @__PURE__ */ __commonJSMin(((exports) => {
 	Object.defineProperty(exports, "__esModule", { value: true });
 	exports.verifyTLogBody = verifyTLogBody;
@@ -29407,7 +29671,7 @@ var require_tlog = /* @__PURE__ */ __commonJSMin(((exports) => {
 	const checkpoint_1 = require_checkpoint();
 	const merkle_1 = require_merkle();
 	const set_1 = require_set();
-	function verifyTLogBody(entry, sigContent) {
+	function verifyTLogBody(entry, sigContent, signingKey) {
 		const { kind, version } = entry.kindVersion;
 		let body;
 		try {
@@ -29423,16 +29687,16 @@ var require_tlog = /* @__PURE__ */ __commonJSMin(((exports) => {
 			message: `kind/version mismatch - expected: ${kind}/${version}, received: ${body.kind}/${body.apiVersion}`
 		});
 		switch (kind) {
-			case "dsse": if (version == dsse_1.DSSE_API_VERSION_V1) return (0, dsse_1.verifyDSSETLogBody)(body, sigContent);
+			case "dsse": if (version == dsse_1.DSSE_API_VERSION_V1) return (0, dsse_1.verifyDSSETLogBody)(body, sigContent, signingKey);
 			else {
 				const entryRekorV2 = v2_1.Entry.fromJSON(body);
-				return (0, dsse_1.verifyDSSETLogBodyV2)(entryRekorV2, sigContent);
+				return (0, dsse_1.verifyDSSETLogBodyV2)(entryRekorV2, sigContent, signingKey);
 			}
-			case "intoto": return (0, intoto_1.verifyIntotoTLogBody)(body, sigContent);
-			case "hashedrekord": if (version == hashedrekord_1.HASHEDREKORD_API_VERSION_V1) return (0, hashedrekord_1.verifyHashedRekordTLogBody)(body, sigContent);
+			case "intoto": return (0, intoto_1.verifyIntotoTLogBody)(body, sigContent, signingKey);
+			case "hashedrekord": if (version == hashedrekord_1.HASHEDREKORD_API_VERSION_V1) return (0, hashedrekord_1.verifyHashedRekordTLogBody)(body, sigContent, signingKey);
 			else {
 				const entryRekorV2 = v2_1.Entry.fromJSON(body);
-				return (0, hashedrekord_1.verifyHashedRekordTLogBodyV2)(entryRekorV2, sigContent);
+				return (0, hashedrekord_1.verifyHashedRekordTLogBodyV2)(entryRekorV2, sigContent, signingKey);
 			}
 			/* istanbul ignore next */
 			default: throw new error_1.VerificationError({
@@ -29465,16 +29729,18 @@ var require_tlog = /* @__PURE__ */ __commonJSMin(((exports) => {
 		return entry.inclusionProof !== void 0;
 	}
 }));
-// node_modules/.pnpm/@sigstore+verify@4.1.3/node_modules/@sigstore/verify/dist/verifier.js
+// node_modules/.pnpm/@sigstore+verify@4.1.5/node_modules/@sigstore/verify/dist/verifier.js
 var require_verifier = /* @__PURE__ */ __commonJSMin(((exports) => {
 	Object.defineProperty(exports, "__esModule", { value: true });
 	exports.Verifier = void 0;
 	const util_1 = __require("util");
 	const error_1 = require_error();
-	const key_1 = require_key();
+	const key_1 = require_key$1();
 	const policy_1 = require_policy();
 	const timestamp_1 = require_timestamp();
 	const tlog_1 = require_tlog();
+	const MAX_TLOG_ENTRIES = 32;
+	const MAX_TSA_TIMESTAMPS = 32;
 	var Verifier = class {
 		trustMaterial;
 		options;
@@ -29488,12 +29754,29 @@ var require_verifier = /* @__PURE__ */ __commonJSMin(((exports) => {
 			};
 		}
 		verify(entity, policy) {
+			this.verifyLimits(entity);
 			const timestamps = this.verifyTimestamps(entity);
 			const signer = this.verifySigningKey(entity, timestamps);
-			this.verifyTLogs(entity);
+			this.verifyTLogs(entity, signer);
 			this.verifySignature(entity, signer);
 			if (policy) this.verifyPolicy(policy, signer.identity || {});
 			return signer;
+		}
+		verifyLimits({ tlogEntries, timestamps }) {
+			const tlogTimestamps = timestamps.filter((t) => t.$case === "transparency-log");
+			if (tlogEntries.length > MAX_TLOG_ENTRIES || tlogTimestamps.length > MAX_TLOG_ENTRIES) throw new error_1.VerificationError({
+				code: "TLOG_ERROR",
+				message: `too many tlog entries (max ${MAX_TLOG_ENTRIES})`
+			});
+			const tsaTimestamps = timestamps.flatMap((t) => t.$case === "timestamp-authority" ? [t.timestamp] : []);
+			if (tsaTimestamps.length > MAX_TSA_TIMESTAMPS) throw new error_1.VerificationError({
+				code: "TIMESTAMP_ERROR",
+				message: `too many signed timestamps (max ${MAX_TSA_TIMESTAMPS})`
+			});
+			if (containsDupes(tsaTimestamps.map((t) => t.root.toDER()))) throw new error_1.VerificationError({
+				code: "TIMESTAMP_ERROR",
+				message: "duplicate timestamp"
+			});
 		}
 		verifyTimestamps(entity) {
 			const timestamps = [];
@@ -29511,9 +29794,14 @@ var require_verifier = /* @__PURE__ */ __commonJSMin(((exports) => {
 				code: "TIMESTAMP_ERROR",
 				message: "duplicate timestamp"
 			});
-			if (timestamps.length < this.options.timestampThreshold) throw new error_1.VerificationError({
+			const distinctTimestamps = timestamps.filter((timestamp, index) => !timestamps.slice(0, index).some((other) => {
+				if (timestamp.type === "timestamp-authority" && other.type === "timestamp-authority") return timestamp.uri === other.uri;
+				if (timestamp.type === "transparency-log" && other.type === "transparency-log") return timestamp.logID.equals(other.logID);
+				return false;
+			}));
+			if (distinctTimestamps.length < this.options.timestampThreshold) throw new error_1.VerificationError({
 				code: "TIMESTAMP_ERROR",
-				message: `expected ${this.options.timestampThreshold} timestamps, got ${timestamps.length}`
+				message: `expected ${this.options.timestampThreshold} timestamps, got ${distinctTimestamps.length}`
 			});
 			return timestamps.map((t) => t.timestamp);
 		}
@@ -29535,19 +29823,25 @@ var require_verifier = /* @__PURE__ */ __commonJSMin(((exports) => {
 				}
 			}
 		}
-		verifyTLogs({ signature: content, tlogEntries }) {
-			const entryIDs = [];
-			tlogEntries.forEach((entry) => {
-				(0, tlog_1.verifyTLogInclusion)(entry, this.trustMaterial.tlogs);
-				(0, tlog_1.verifyTLogBody)(entry, content);
-				entryIDs.push({
-					logID: entry.logId.keyId,
-					body: entry.canonicalizedBody
-				});
-			});
+		verifyTLogs({ signature: content, key, tlogEntries }, signer) {
+			const entryIDs = tlogEntries.map((entry) => ({
+				logID: entry.logId.keyId,
+				body: entry.canonicalizedBody
+			}));
+			const signingKey = key.$case === "certificate" ? {
+				$case: "certificate",
+				certificate: key.certificate
+			} : {
+				$case: "public-key",
+				key: signer.key
+			};
 			if (containsDupes(entryIDs)) throw new error_1.VerificationError({
 				code: "TLOG_ERROR",
 				message: "duplicate tlog entry"
+			});
+			tlogEntries.forEach((entry) => {
+				(0, tlog_1.verifyTLogInclusion)(entry, this.trustMaterial.tlogs);
+				(0, tlog_1.verifyTLogBody)(entry, content, signingKey);
 			});
 			if (entryIDs.length < this.options.tlogThreshold) throw new error_1.VerificationError({
 				code: "TLOG_ERROR",
@@ -29575,11 +29869,10 @@ var require_verifier = /* @__PURE__ */ __commonJSMin(((exports) => {
 		return false;
 	}
 }));
-// node_modules/.pnpm/@sigstore+verify@4.1.3/node_modules/@sigstore/verify/dist/index.js
+// node_modules/.pnpm/@sigstore+verify@4.1.5/node_modules/@sigstore/verify/dist/index.js
 var require_dist = /* @__PURE__ */ __commonJSMin(((exports) => {
 	Object.defineProperty(exports, "__esModule", { value: true });
 	exports.Verifier = exports.toTrustMaterial = exports.VerificationError = exports.PolicyError = exports.toSignedEntity = void 0;
-	/* istanbul ignore file */
 	var bundle_1 = require_bundle();
 	Object.defineProperty(exports, "toSignedEntity", {
 		enumerable: true,
